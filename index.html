@@ -3,19 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mini Club Penguin ✨ Plaza & Cafetería</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body {
-      background: radial-gradient(circle at top, #1b3b6f 0%, #091526 100%);
-      color: #fff;
-      display: flex;
-      flex-direction: column;<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mini Club Penguin ✨ Plaza & Cafetería</title>
+  <title>Mini Club Penguin ✨ Plaza, Cafetería, Bosque & Playa</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body {
@@ -43,145 +31,160 @@
     /* Top HUD */
     .top-bar {
       position: absolute;
-      top: 14px;
-      left: 14px;
-      right: 14px;
+      top: 12px;
+      left: 12px;
+      right: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       pointer-events: none;
+      flex-wrap: wrap;
     }
-    .room-badge {
-      pointer-events: auto;
-      background: linear-gradient(135deg, rgba(15,28,46,0.88), rgba(30,58,95,0.78));
+    .left-hud { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+    .room-badge, .coin-badge {
+      background: linear-gradient(135deg, rgba(15,28,46,0.9), rgba(30,58,95,0.82));
       backdrop-filter: blur(10px);
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 14px;
-      letter-spacing: 0.2px;
-      border: 1px solid rgba(255,255,255,0.26);
+      font-size: 13px;
+      border: 1px solid rgba(255,255,255,0.25);
       box-shadow: 0 8px 20px rgba(0,0,0,0.28);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
-    .top-actions { display: flex; gap: 8px; pointer-events: auto; }
+    .coin-badge { border-color: rgba(251,191,36,0.55); color: #fef08a; }
+    .top-actions { display: flex; gap: 6px; pointer-events: auto; flex-wrap: wrap; }
     .pill-btn {
-      background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.10));
+      background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.08));
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
-      padding: 8px 15px;
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 7px 12px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(10px);
-      box-shadow: 0 8px 18px rgba(0,0,0,0.22);
-      transition: transform .15s, background .15s, box-shadow .15s;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+      transition: transform .15s, background .15s;
     }
-    .pill-btn:hover {
-      background: linear-gradient(135deg, rgba(56,189,248,0.55), rgba(37,99,235,0.5));
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(0,0,0,0.3);
-    }
+    .pill-btn:hover { background: rgba(56,189,248,0.45); transform: translateY(-1px); }
+    .pill-btn.active { background: linear-gradient(135deg, #38bdf8, #0284c7); border-color: #bae6fd; }
 
     /* Bottom Dock */
     .dock {
       position: absolute;
-      bottom: 14px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(10, 20, 35, 0.78);
+      background: rgba(10, 20, 35, 0.8);
       backdrop-filter: blur(14px);
-      padding: 9px 13px;
+      padding: 8px 12px;
       border-radius: 18px;
       border: 1px solid rgba(255,255,255,0.22);
       box-shadow: 0 14px 35px rgba(0,0,0,0.42);
-      width: min(94%, 780px);
+      width: min(94%, 790px);
     }
     .dock input {
       flex: 1;
-      min-width: 120px;
+      min-width: 110px;
       background: rgba(255,255,255,0.13);
       border: 1px solid rgba(255,255,255,0.24);
       color: #fff;
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 12px;
       outline: none;
       font-size: 13px;
-      transition: border-color .15s, background .15s;
     }
-    .dock input:focus { border-color: #7dd3fc; background: rgba(255,255,255,0.18); }
     .dock input::placeholder { color: rgba(255,255,255,0.6); }
     .icon-btn {
       background: rgba(255,255,255,0.14);
       border: 1px solid rgba(255,255,255,0.2);
       color: #fff;
       border-radius: 12px;
-      padding: 8px 11px;
+      padding: 7px 11px;
       font-size: 15px;
       cursor: pointer;
       transition: background .15s, transform .12s;
     }
     .icon-btn:hover { background: rgba(255,255,255,0.28); transform: translateY(-2px); }
-    .icon-btn.active {
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #fff;
-      border-color: #bae6fd;
-      box-shadow: 0 0 14px rgba(56,189,248,0.55);
-    }
+    .icon-btn.active { background: linear-gradient(135deg, #38bdf8, #0284c7); border-color: #bae6fd; }
 
-    /* Wardrobe Panel */
+    /* Floating Panels (Wardrobe & Cafe Shop) */
     .panel {
       position: absolute;
-      top: 62px;
-      right: 14px;
-      width: 260px;
-      background: rgba(11, 22, 38, 0.9);
+      top: 58px;
+      right: 12px;
+      width: 265px;
+      background: rgba(11, 22, 38, 0.92);
       backdrop-filter: blur(16px);
       border: 1px solid rgba(255,255,255,0.22);
       border-radius: 18px;
       padding: 14px;
       display: none;
-      z-index: 10;
-      box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+      z-index: 12;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.48);
     }
     .panel.open { display: block; animation: popIn .18s ease-out; }
     @keyframes popIn { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .panel h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px; color: #bae6fd; }
-    .swatches { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
     .swatch {
-      width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
-      border: 2px solid rgba(255,255,255,0.45); transition: transform .12s, box-shadow .12s;
+      width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
+      border: 2px solid rgba(255,255,255,0.45); transition: transform .12s;
     }
-    .swatch:hover { transform: scale(1.16); box-shadow: 0 0 12px rgba(255,255,255,0.45); }
+    .swatch:hover { transform: scale(1.16); }
     .hats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .hat-btn {
       background: rgba(255,255,255,0.1);
       color: #fff;
       border: 1px solid rgba(255,255,255,0.18);
       border-radius: 10px;
-      padding: 7px 4px;
+      padding: 6px 4px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: all .12s;
     }
-    .hat-btn:hover { background: rgba(255,255,255,0.2); }
     .hat-btn.active { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #271500; border-color: #fef3c7; }
+
+    /* Cafe Shop items */
+    .shop-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    .shop-item .info { font-size: 13px; font-weight: 700; }
+    .shop-item .price { font-size: 11px; color: #fde68a; }
+    .buy-btn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #1f1300;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .buy-btn:hover { filter: brightness(1.1); }
 
     /* Toast Hint */
     #hint {
       position: absolute;
-      top: 60px;
+      top: 58px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(12, 24, 42, 0.88);
-      border: 1px solid rgba(125,211,252,0.4);
+      background: rgba(12, 24, 42, 0.9);
+      border: 1px solid rgba(125,211,252,0.45);
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 12px;
@@ -190,7 +193,7 @@
       pointer-events: none;
       opacity: 0;
       transition: opacity .25s;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      z-index: 10;
     }
     #hint.show { opacity: 1; }
   </style>
@@ -200,9 +203,15 @@
     <canvas id="game" width="960" height="600"></canvas>
 
     <div class="top-bar">
-      <div class="room-badge" id="roomLabel">❄️ Plaza Aurora</div>
+      <div class="left-hud">
+        <div class="room-badge" id="roomLabel">❄️ Plaza Aurora</div>
+        <div class="coin-badge" id="coinLabel">🪙 50</div>
+      </div>
       <div class="top-actions">
-        <button class="pill-btn" id="switchRoomBtn">☕ Entrar a Cafetería</button>
+        <button class="pill-btn active" data-room="plaza">❄️ Plaza</button>
+        <button class="pill-btn" data-room="cafe">☕ Cafetería</button>
+        <button class="pill-btn" data-room="forest">🌲 Bosque</button>
+        <button class="pill-btn" data-room="beach">🏖️ Playa</button>
         <button class="pill-btn" id="wardrobeBtn">🎨 Estilo</button>
       </div>
     </div>
@@ -216,13 +225,18 @@
       <div class="hats" id="hatList"></div>
     </div>
 
+    <div class="panel" id="shopPanel" style="left: 12px; right: auto;">
+      <h3>☕ Tienda de la Cafetería</h3>
+      <div id="shopItems"></div>
+    </div>
+
     <div class="dock">
       <input id="chatInput" type="text" maxlength="60" placeholder="Escribe un mensaje en el chat..." />
       <button class="icon-btn" id="sendBtn" title="Enviar mensaje">💬</button>
-      <button class="icon-btn" id="snowBtn" title="Lanzar bola de nieve (Plaza)">❄️</button>
+      <button class="icon-btn" id="snowBtn" title="Lanzar bola de nieve">❄️</button>
       <button class="icon-btn" id="danceBtn" title="Bailar">💃</button>
       <button class="icon-btn" id="emoteBtn" title="Saludar">👋</button>
-      <button class="icon-btn" id="coffeeBtn" title="Servirse café caliente" style="display:none;">☕</button>
+      <button class="icon-btn" id="shopBtn" title="Comprar café" style="display:none;">🛒</button>
     </div>
   </div>
 
@@ -240,8 +254,14 @@
       { id: 'cap', label: 'Gorra' },
       { id: 'chef', label: 'Chef' }
     ];
+    const SHOP_MENU = [
+      { id: 'coffee', name: '☕ Café con leche', price: 5, msg: '¡Mmm, qué buen café! ☕', color: '#78350f' },
+      { id: 'cocoa', name: '🍫 Chocolate caliente', price: 6, msg: '¡Chocolate calientito! 🍫', color: '#451a03' },
+      { id: 'cupcake', name: '🧁 Pastelito de nieve', price: 4, msg: '¡Delicioso pastelito! 🧁', color: '#f472b6' }
+    ];
 
     let room = 'plaza';
+    let coins = 50;
     let snowMode = false;
     let time = 0;
     let transitionAlpha = 0;
@@ -256,31 +276,51 @@
       facing: 1,
       dancing: false,
       waving: 0,
-      hasCoffee: false,
+      itemHeld: null, // 'coffee' | 'cocoa' | 'cupcake'
       chat: '',
       chatTimer: 0,
       walkPhase: 0,
       blinkOffset: Math.random() * 100
     };
 
-    const plazaNPCs = [
-      { x: 235, y: 420, color: '#ef4444', hat: 'cap', name: 'Pingu', facing: 1, chat: '¡Mira esas auroras! ✨', timer: 240, phase: 0.4, blinkOffset: 12 },
-      { x: 760, y: 435, color: '#8b5cf6', hat: 'crown', name: 'Lulu', facing: -1, chat: '¿Un chocolate caliente?', timer: 320, phase: 1.7, blinkOffset: 45 }
-    ];
-    const cafeNPCs = [
-      { x: 480, y: 270, color: '#10b981', hat: 'chef', name: 'Barista', facing: 1, chat: '¡Bienvenido! Pulsa ☕', timer: 260, phase: 0.9, blinkOffset: 20 },
-      { x: 230, y: 450, color: '#ec4899', hat: 'beanie', name: 'Mika', facing: 1, chat: 'La chimenea está deliciosa 🔥', timer: 360, phase: 2.3, blinkOffset: 65 }
-    ];
+    const npcsByRoom = {
+      plaza: [
+        { x: 225, y: 420, color: '#ef4444', hat: 'cap', name: 'Pingu', facing: 1, chat: '¡Mira esas auroras! ✨', timer: 240, phase: 0.4, blinkOffset: 12 },
+        { x: 760, y: 435, color: '#8b5cf6', hat: 'crown', name: 'Lulu', facing: -1, chat: '¿Vamos al Bosque o Café?', timer: 320, phase: 1.7, blinkOffset: 45 }
+      ],
+      cafe: [
+        { x: 480, y: 270, color: '#10b981', hat: 'chef', name: 'Barista', facing: 1, chat: '¡Pulsa 🛒 para comprar!', timer: 260, phase: 0.9, blinkOffset: 20 },
+        { x: 220, y: 450, color: '#ec4899', hat: 'beanie', name: 'Mika', facing: 1, chat: 'El chocolate está top 🔥', timer: 360, phase: 2.3, blinkOffset: 65 }
+      ],
+      forest: [
+        { x: 270, y: 430, color: '#f59e0b', hat: 'beanie', name: 'Nori', facing: 1, chat: '¡Hay monedas por aquí! 🪙', timer: 280, phase: 1.1, blinkOffset: 30 }
+      ],
+      beach: [
+        { x: 690, y: 425, color: '#0ea5e9', hat: 'cap', name: 'Toby', facing: -1, chat: '¡Qué vista al faro! 🌊', timer: 300, phase: 0.6, blinkOffset: 55 }
+      ]
+    };
+
+    // Collectible coins in Forest & Beach
+    const worldCoins = {
+      forest: [
+        { x: 180, y: 470, got: false }, { x: 420, y: 390, got: false },
+        { x: 640, y: 460, got: false }, { x: 800, y: 395, got: false }
+      ],
+      beach: [
+        { x: 190, y: 455, got: false }, { x: 380, y: 480, got: false },
+        { x: 560, y: 420, got: false }, { x: 820, y: 470, got: false }
+      ]
+    };
 
     const snowballs = [];
     const ripples = [];
     const sparks = [];
     const steam = [];
     const chimneySmoke = [];
-    const snowflakes = Array.from({ length: 95 }, () => ({
+    const snowflakes = Array.from({ length: 90 }, () => ({
       x: Math.random() * W, y: Math.random() * H,
-      r: 1.2 + Math.random() * 2.8,
-      s: 0.55 + Math.random() * 1.45,
+      r: 1.2 + Math.random() * 2.6,
+      s: 0.5 + Math.random() * 1.4,
       d: Math.random() * Math.PI * 2
     }));
     const stars = Array.from({ length: 38 }, () => ({
@@ -291,7 +331,32 @@
     const CAFE_DOOR_PLAZA = { x: 642, y: 215, w: 112, h: 115 };
     const EXIT_DOOR_CAFE = { x: 415, y: 492, w: 130, h: 72 };
 
-    // Wardrobe UI
+    const roomLabel = document.getElementById('roomLabel');
+    const coinLabel = document.getElementById('coinLabel');
+    const shopBtn = document.getElementById('shopBtn');
+    const snowBtn = document.getElementById('snowBtn');
+    const shopPanel = document.getElementById('shopPanel');
+    const wardrobePanel = document.getElementById('wardrobePanel');
+    const hintEl = document.getElementById('hint');
+
+    function updateCoinsUI() { coinLabel.textContent = `🪙 ${coins}`; }
+
+    function showHint(text) {
+      hintEl.textContent = text;
+      hintEl.classList.add('show');
+      clearTimeout(showHint._t);
+      showHint._t = setTimeout(() => hintEl.classList.remove('show'), 2300);
+    }
+
+    function spawnSparks(x, y, color = '#fff', count = 10) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const sp = 1 + Math.random() * 2.8;
+        sparks.push({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 1, a: 1, r: 2 + Math.random() * 2.5, c: color });
+      }
+    }
+
+    // Build Wardrobe
     const swWrap = document.getElementById('colorSwatches');
     COLORS.forEach(c => {
       const b = document.createElement('div');
@@ -314,26 +379,33 @@
       hatWrap.appendChild(b);
     });
 
-    const roomLabel = document.getElementById('roomLabel');
-    const switchRoomBtn = document.getElementById('switchRoomBtn');
-    const coffeeBtn = document.getElementById('coffeeBtn');
-    const snowBtn = document.getElementById('snowBtn');
-    const hintEl = document.getElementById('hint');
-
-    function showHint(text) {
-      hintEl.textContent = text;
-      hintEl.classList.add('show');
-      clearTimeout(showHint._t);
-      showHint._t = setTimeout(() => hintEl.classList.remove('show'), 2300);
-    }
-
-    function spawnSparks(x, y, color = '#fff', count = 10) {
-      for (let i = 0; i < count; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const sp = 1 + Math.random() * 2.8;
-        sparks.push({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 1, a: 1, r: 2 + Math.random() * 2.5, c: color });
-      }
-    }
+    // Build Cafe Shop
+    const shopItemsWrap = document.getElementById('shopItems');
+    SHOP_MENU.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'shop-item';
+      row.innerHTML = `
+        <div>
+          <div class="info">${item.name}</div>
+          <div class="price">Precio: ${item.price} 🪙</div>
+        </div>
+        <button class="buy-btn">Comprar</button>
+      `;
+      row.querySelector('.buy-btn').onclick = () => {
+        if (coins < item.price) {
+          showHint('¡No tienes suficientes monedas! Busca en el Bosque o Playa');
+          return;
+        }
+        coins -= item.price;
+        updateCoinsUI();
+        player.itemHeld = item.id;
+        player.chat = item.msg;
+        player.chatTimer = 210;
+        spawnSparks(player.x + 18, player.y - 24, '#fde68a', 14);
+        shopPanel.classList.remove('open');
+      };
+      shopItemsWrap.appendChild(row);
+    });
 
     function goToRoom(target) {
       if (transitioning || room === target) return;
@@ -341,31 +413,55 @@
       nextRoom = target;
       snowMode = false;
       snowBtn.classList.remove('active');
+      shopPanel.classList.remove('open');
     }
 
     function applyRoomChange() {
       room = nextRoom;
       snowballs.length = 0;
       ripples.length = 0;
+      document.querySelectorAll('[data-room]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.room === room);
+      });
+
       if (room === 'cafe') {
         player.x = 480; player.y = 468; player.tx = 480; player.ty = 468;
         roomLabel.textContent = '☕ Cafetería Acogedora';
-        switchRoomBtn.textContent = '❄️ Salir a la Plaza';
-        coffeeBtn.style.display = 'inline-block';
+        shopBtn.style.display = 'inline-block';
         snowBtn.style.display = 'none';
-        showHint('¡Estás dentro! Pulsa ☕ para servirte un café');
-      } else {
-        player.x = 695; player.y = 372; player.tx = 695; player.ty = 372;
-        roomLabel.textContent = '❄️ Plaza Aurora';
-        switchRoomBtn.textContent = '☕ Entrar a Cafetería';
-        coffeeBtn.style.display = 'none';
+        showHint('Pulsa 🛒 para comprar café o pastelitos');
+      } else if (room === 'forest') {
+        player.x = 480; player.y = 455; player.tx = 480; player.ty = 455;
+        roomLabel.textContent = '🌲 Bosque Nevado';
+        shopBtn.style.display = 'none';
         snowBtn.style.display = 'inline-block';
-        showHint('Haz clic en la puerta de la Cafetería para entrar');
+        showHint('¡Camina sobre las monedas 🪙 para recogerlas!');
+      } else if (room === 'beach') {
+        player.x = 480; player.y = 450; player.tx = 480; player.ty = 450;
+        roomLabel.textContent = '🏖️ Playa Helada';
+        shopBtn.style.display = 'none';
+        snowBtn.style.display = 'inline-block';
+        showHint('¡Explora la costa y recoge monedas 🪙!');
+      } else {
+        player.x = 480; player.y = 435; player.tx = 480; player.ty = 435;
+        roomLabel.textContent = '❄️ Plaza Aurora';
+        shopBtn.style.display = 'none';
+        snowBtn.style.display = 'inline-block';
+        showHint('Haz clic en la puerta de la Cafetería o usa los botones');
       }
     }
 
-    switchRoomBtn.onclick = () => goToRoom(room === 'plaza' ? 'cafe' : 'plaza');
-    document.getElementById('wardrobeBtn').onclick = () => document.getElementById('wardrobePanel').classList.toggle('open');
+    document.querySelectorAll('[data-room]').forEach(btn => {
+      btn.onclick = () => goToRoom(btn.dataset.room);
+    });
+    document.getElementById('wardrobeBtn').onclick = () => {
+      wardrobePanel.classList.toggle('open');
+      shopPanel.classList.remove('open');
+    };
+    shopBtn.onclick = () => {
+      shopPanel.classList.toggle('open');
+      wardrobePanel.classList.remove('open');
+    };
     document.getElementById('danceBtn').onclick = () => {
       player.dancing = !player.dancing;
       if (player.dancing) { player.waving = 0; spawnSparks(player.x, player.y - 20, '#fbbf24', 10); }
@@ -375,12 +471,6 @@
       snowMode = !snowMode;
       snowBtn.classList.toggle('active', snowMode);
       showHint(snowMode ? 'Modo nieve: haz clic donde quieras lanzar' : 'Modo caminar activado');
-    };
-    coffeeBtn.onclick = () => {
-      player.hasCoffee = true;
-      player.chat = '¡Qué delicia! ☕✨';
-      player.chatTimer = 190;
-      spawnSparks(player.x + 18, player.y - 24, '#fde68a', 12);
     };
 
     function sendChat() {
@@ -399,7 +489,7 @@
       const x = (e.clientX - rect.left) * (W / rect.width);
       const y = (e.clientY - rect.top) * (H / rect.height);
 
-      if (room === 'plaza' && snowMode) {
+      if (room !== 'cafe' && snowMode) {
         snowballs.push({
           sx: player.x, sy: player.y - 26,
           tx: x, ty: y,
@@ -409,23 +499,21 @@
         return;
       }
 
-      if (room === 'plaza') {
-        if (x >= CAFE_DOOR_PLAZA.x && x <= CAFE_DOOR_PLAZA.x + CAFE_DOOR_PLAZA.w &&
-            y >= CAFE_DOOR_PLAZA.y && y <= CAFE_DOOR_PLAZA.y + CAFE_DOOR_PLAZA.h) {
-          goToRoom('cafe');
-          return;
-        }
-        player.tx = Math.max(45, Math.min(W - 45, x));
-        player.ty = Math.max(305, Math.min(H - 65, y));
-      } else {
-        if (x >= EXIT_DOOR_CAFE.x && x <= EXIT_DOOR_CAFE.x + EXIT_DOOR_CAFE.w &&
-            y >= EXIT_DOOR_CAFE.y && y <= EXIT_DOOR_CAFE.y + EXIT_DOOR_CAFE.h) {
-          goToRoom('plaza');
-          return;
-        }
-        player.tx = Math.max(60, Math.min(W - 60, x));
-        player.ty = Math.max(320, Math.min(H - 70, y));
+      if (room === 'plaza' &&
+          x >= CAFE_DOOR_PLAZA.x && x <= CAFE_DOOR_PLAZA.x + CAFE_DOOR_PLAZA.w &&
+          y >= CAFE_DOOR_PLAZA.y && y <= CAFE_DOOR_PLAZA.y + CAFE_DOOR_PLAZA.h) {
+        goToRoom('cafe');
+        return;
       }
+      if (room === 'cafe' &&
+          x >= EXIT_DOOR_CAFE.x && x <= EXIT_DOOR_CAFE.x + EXIT_DOOR_CAFE.w &&
+          y >= EXIT_DOOR_CAFE.y && y <= EXIT_DOOR_CAFE.y + EXIT_DOOR_CAFE.h) {
+        goToRoom('plaza');
+        return;
+      }
+
+      player.tx = Math.max(45, Math.min(W - 45, x));
+      player.ty = Math.max(room === 'cafe' ? 320 : 305, Math.min(H - 65, y));
       ripples.push({ x: player.tx, y: player.ty, r: 4, a: 0.85 });
       player.dancing = false;
     });
@@ -437,6 +525,27 @@
       if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
     }
 
+    function drawTree(x, y, s = 1, tint = '#0f5c4d') {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(s, s);
+      ctx.fillStyle = 'rgba(0,0,0,0.18)';
+      ctx.beginPath(); ctx.ellipse(0, 10, 36, 10, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#5b3a29';
+      ctx.fillRect(-8, -14, 16, 24);
+      [[-12, 46, 38], [-38, 36, 32], [-60, 26, 26]].forEach(([ly, lw, lh]) => {
+        ctx.fillStyle = tint;
+        ctx.beginPath(); ctx.moveTo(0, ly - lh); ctx.lineTo(-lw, ly); ctx.lineTo(lw, ly); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#f0f9ff';
+        ctx.beginPath();
+        ctx.moveTo(0, ly - lh);
+        ctx.lineTo(-lw * 0.48, ly - lh * 0.45);
+        ctx.quadraticCurveTo(0, ly - lh * 0.28, lw * 0.48, ly - lh * 0.45);
+        ctx.closePath(); ctx.fill();
+      });
+      ctx.restore();
+    }
+
     function drawSnowman(x, y) {
       ctx.save();
       ctx.translate(x, y);
@@ -446,39 +555,14 @@
       ctx.beginPath(); ctx.arc(0, -4, 22, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(0, -32, 16, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(0, -54, 12, 0, Math.PI * 2); ctx.fill();
-      // Scarf
-      ctx.fillStyle = '#ef4444';
       rr(-14, -44, 28, 7, 3, '#ef4444');
       ctx.fillRect(4, -42, 6, 16);
-      // Carrot nose & eyes
       ctx.fillStyle = '#f97316';
       ctx.beginPath(); ctx.moveTo(0, -55); ctx.lineTo(14, -52); ctx.lineTo(0, -50); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#0f172a';
       ctx.beginPath(); ctx.arc(-4, -58, 1.8, 0, Math.PI * 2); ctx.arc(4, -58, 1.8, 0, Math.PI * 2); ctx.fill();
-      // Hat
       ctx.fillRect(-15, -66, 30, 4);
       ctx.fillRect(-9, -80, 18, 15);
-      ctx.restore();
-    }
-
-    function drawTree(x, y, s = 1) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(s, s);
-      ctx.fillStyle = 'rgba(0,0,0,0.18)';
-      ctx.beginPath(); ctx.ellipse(0, 10, 36, 10, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#5b3a29';
-      ctx.fillRect(-8, -14, 16, 24);
-      [[-12, 46, 38], [-38, 36, 32], [-60, 26, 26]].forEach(([ly, lw, lh]) => {
-        ctx.fillStyle = '#0f5c4d';
-        ctx.beginPath(); ctx.moveTo(0, ly - lh); ctx.lineTo(-lw, ly); ctx.lineTo(lw, ly); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#f0f9ff';
-        ctx.beginPath();
-        ctx.moveTo(0, ly - lh);
-        ctx.lineTo(-lw * 0.48, ly - lh * 0.45);
-        ctx.quadraticCurveTo(0, ly - lh * 0.28, lw * 0.48, ly - lh * 0.45);
-        ctx.closePath(); ctx.fill();
-      });
       ctx.restore();
     }
 
@@ -494,8 +578,7 @@
       ctx.beginPath(); ctx.arc(x, y - 86, 10, 0, Math.PI * 2); ctx.fill();
     }
 
-    function drawPlaza() {
-      // Rich night-winter sky
+    function drawAuroraSky() {
       const sky = ctx.createLinearGradient(0, 0, 0, 290);
       sky.addColorStop(0, '#0f1f3d');
       sky.addColorStop(0.55, '#2b5876');
@@ -503,7 +586,6 @@
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, 300);
 
-      // Animated Aurora Borealis
       ctx.save();
       ctx.globalAlpha = 0.28;
       for (let i = 0; i < 2; i++) {
@@ -522,50 +604,33 @@
       }
       ctx.restore();
 
-      // Twinkling stars
       stars.forEach(st => {
         ctx.fillStyle = `rgba(255,255,255,${0.35 + 0.65 * Math.abs(Math.sin(time * 2 + st.p))})`;
         ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
       });
+    }
 
-      // Moon with soft glow
+    function drawPlaza() {
+      drawAuroraSky();
       const mg = ctx.createRadialGradient(135, 72, 12, 135, 72, 70);
       mg.addColorStop(0, 'rgba(255,249,219,0.9)');
       mg.addColorStop(1, 'rgba(255,249,219,0)');
-      ctx.fillStyle = mg;
-      ctx.beginPath(); ctx.arc(135, 72, 70, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#fffbeb';
-      ctx.beginPath(); ctx.arc(135, 72, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(135, 72, 70, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fffbeb'; ctx.beginPath(); ctx.arc(135, 72, 26, 0, Math.PI * 2); ctx.fill();
 
-      // Layered mountains
       ctx.fillStyle = '#5f87ad';
       ctx.beginPath(); ctx.moveTo(0, 275); ctx.lineTo(140, 155); ctx.lineTo(290, 250); ctx.lineTo(460, 135); ctx.lineTo(660, 255); ctx.lineTo(840, 165); ctx.lineTo(W, 245); ctx.lineTo(W, 300); ctx.lineTo(0, 300); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#8dbbe0';
-      ctx.beginPath(); ctx.moveTo(0, 285); ctx.lineTo(190, 200); ctx.lineTo(380, 275); ctx.lineTo(540, 190); ctx.lineTo(760, 270); ctx.lineTo(W, 215); ctx.lineTo(W, 300); ctx.lineTo(0, 300); ctx.closePath(); ctx.fill();
 
-      // Snowy ground
       const ground = ctx.createLinearGradient(0, 260, 0, H);
-      ground.addColorStop(0, '#eef7ff');
-      ground.addColorStop(1, '#b8dbf7');
-      ctx.fillStyle = ground;
-      ctx.fillRect(0, 260, W, H - 260);
+      ground.addColorStop(0, '#eef7ff'); ground.addColorStop(1, '#b8dbf7');
+      ctx.fillStyle = ground; ctx.fillRect(0, 260, W, H - 260);
 
-      // Ice skating plaza ring
-      const ice = ctx.createRadialGradient(480, 445, 20, 480, 445, 360);
-      ice.addColorStop(0, '#e0f2fe');
-      ice.addColorStop(0.8, '#bae6fd');
-      ice.addColorStop(1, '#93c5fd');
       ctx.fillStyle = '#cbd5e1';
       ctx.beginPath(); ctx.ellipse(480, 445, 365, 98, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = ice;
+      ctx.fillStyle = '#bae6fd';
       ctx.beginPath(); ctx.ellipse(480, 445, 345, 86, 0, 0, Math.PI * 2); ctx.fill();
-      // Subtle ice shine
-      ctx.fillStyle = 'rgba(255,255,255,0.45)';
-      ctx.beginPath(); ctx.ellipse(390, 420, 95, 16, -0.08, 0, Math.PI * 2); ctx.fill();
 
-      // Café exterior
       const cx = 535, cy = 112;
-      // Chimney & smoke
       rr(cx + 235, cy - 18, 34, 65, 4, '#6b3e26', '#3b2113');
       if (Math.random() < 0.06) chimneySmoke.push({ x: cx + 252, y: cy - 22, r: 6, a: 0.55 });
       chimneySmoke.forEach(s => {
@@ -574,7 +639,6 @@
       });
 
       rr(cx, cy + 48, 310, 176, 12, '#8b5739', '#452617', 3);
-      // Warm roof snow
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
       ctx.moveTo(cx - 22, cy + 54);
@@ -583,41 +647,29 @@
       ctx.quadraticCurveTo(cx + 155, cy + 42, cx - 12, cy + 70);
       ctx.closePath(); ctx.fill();
 
-      // Striped awning
       for (let i = 0; i < 10; i++) {
         ctx.fillStyle = i % 2 === 0 ? '#dc2626' : '#fff7ed';
         ctx.fillRect(cx + 15 + i * 28, cy + 78, 28, 30);
       }
 
-      // Glowing windows with inner warmth
       [[cx + 22, cy + 126], [cx + 222, cy + 126]].forEach(([wx, wy]) => {
         const wg = ctx.createRadialGradient(wx + 32, wy + 32, 6, wx + 32, wy + 32, 55);
-        wg.addColorStop(0, '#fef08a');
-        wg.addColorStop(1, '#f59e0b');
+        wg.addColorStop(0, '#fef08a'); wg.addColorStop(1, '#f59e0b');
         rr(wx, wy, 65, 65, 10, wg, '#452617', 3);
-        ctx.strokeStyle = '#452617'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(wx + 32, wy); ctx.lineTo(wx + 32, wy + 65); ctx.moveTo(wx, wy + 32); ctx.lineTo(wx + 65, wy + 32); ctx.stroke();
       });
 
-      // Door
       rr(CAFE_DOOR_PLAZA.x + 15, CAFE_DOOR_PLAZA.y + 15, 78, 106, 12, '#451a03', '#fde68a', 3);
       ctx.fillStyle = '#fbbf24';
       ctx.beginPath(); ctx.arc(CAFE_DOOR_PLAZA.x + 78, CAFE_DOOR_PLAZA.y + 72, 5, 0, Math.PI * 2); ctx.fill();
 
-      // Café Sign + Lights
       rr(cx + 76, cy + 26, 158, 38, 10, '#3b1f14', '#fbbf24', 2.5);
-      ctx.fillStyle = '#fef3c7';
-      ctx.font = 'bold 16px Segoe UI';
-      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 16px Segoe UI'; ctx.textAlign = 'center';
       ctx.fillText('☕ CAFETERÍA', cx + 155, cy + 51);
 
-      // Door pill prompt
       rr(CAFE_DOOR_PLAZA.x + 10, CAFE_DOOR_PLAZA.y - 18, 88, 23, 8, 'rgba(15,23,42,0.88)', '#fbbf24', 1.5);
-      ctx.fillStyle = '#fef08a';
-      ctx.font = 'bold 11px Segoe UI';
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 11px Segoe UI';
       ctx.fillText('ENTRAR →', CAFE_DOOR_PLAZA.x + 54, CAFE_DOOR_PLAZA.y - 2);
 
-      // Trees, Snowman, Lamps
       drawTree(95, 315, 1.08);
       drawTree(205, 298, 0.85);
       drawSnowman(305, 330);
@@ -627,35 +679,25 @@
     }
 
     function drawCafe() {
-      // Cozy wooden walls
       const wall = ctx.createLinearGradient(0, 0, 0, 300);
-      wall.addColorStop(0, '#4a2c18');
-      wall.addColorStop(1, '#7c4d29');
-      ctx.fillStyle = wall;
-      ctx.fillRect(0, 0, W, 300);
+      wall.addColorStop(0, '#4a2c18'); wall.addColorStop(1, '#7c4d29');
+      ctx.fillStyle = wall; ctx.fillRect(0, 0, W, 300);
 
-      // String lights
       ctx.strokeStyle = '#2d1a0e'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(0, 52); ctx.quadraticCurveTo(W / 2, 98, W, 52); ctx.stroke();
       for (let i = 1; i <= 11; i++) {
-        const lx = i * (W / 12);
-        const ly = 52 + Math.sin((i / 12) * Math.PI) * 23;
+        const lx = i * (W / 12), ly = 52 + Math.sin((i / 12) * Math.PI) * 23;
         ctx.fillStyle = 'rgba(254, 240, 138, 0.38)';
         ctx.beginPath(); ctx.arc(lx, ly, 18, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fef08a';
-        ctx.beginPath(); ctx.arc(lx, ly, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(lx, ly, 5.5, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Snowy Window
       rr(70, 92, 210, 128, 12, '#0ea5e9', '#3b2414', 4);
       const wg = ctx.createLinearGradient(70, 92, 70, 220);
       wg.addColorStop(0, '#1e3a5f'); wg.addColorStop(1, '#bae6fd');
       rr(74, 96, 202, 120, 8, wg);
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(74, 186, 202, 30);
-      ctx.strokeStyle = '#3b2414'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.moveTo(175, 94); ctx.lineTo(175, 220); ctx.moveTo(72, 156); ctx.lineTo(278, 156); ctx.stroke();
 
-      // Fireplace on the right
       rr(710, 118, 155, 178, 10, '#64748b', '#334155', 3);
       rr(732, 182, 111, 114, 18, '#1e293b', '#475569', 2);
       const fh = Math.sin(time * 12) * 5;
@@ -663,80 +705,151 @@
       ctx.beginPath(); ctx.moveTo(756, 286); ctx.quadraticCurveTo(788, 215 + fh, 820, 286); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#fde047';
       ctx.beginPath(); ctx.moveTo(770, 286); ctx.quadraticCurveTo(788, 238 - fh * 0.5, 806, 286); ctx.closePath(); ctx.fill();
-      // Warm fireplace glow
-      const fg = ctx.createRadialGradient(788, 260, 10, 788, 260, 130);
-      fg.addColorStop(0, 'rgba(251,146,60,0.34)'); fg.addColorStop(1, 'rgba(251,146,60,0)');
-      ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(788, 260, 130, 0, Math.PI * 2); ctx.fill();
 
-      // Menu Chalkboard
       rr(335, 92, 290, 112, 10, '#1f2937', '#d97706', 3.5);
       ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 15px Segoe UI'; ctx.textAlign = 'center';
-      ctx.fillText('☕ MENÚ DE LA CAFETERÍA', 480, 120);
+      ctx.fillText('☕ MENÚ (PULSA 🛒)', 480, 120);
       ctx.font = '13px Segoe UI'; ctx.fillStyle = '#e5e7eb'; ctx.textAlign = 'left';
       ctx.fillText('• Café con leche ........... 5 🪙', 368, 147);
       ctx.fillText('• Chocolate caliente ....... 6 🪙', 368, 169);
       ctx.fillText('• Pastelito de nieve ....... 4 🪙', 368, 191);
 
-      // Wooden floor
-      ctx.fillStyle = '#a87446';
-      ctx.fillRect(0, 290, W, H - 290);
+      ctx.fillStyle = '#a87446'; ctx.fillRect(0, 290, W, H - 290);
       ctx.strokeStyle = 'rgba(65,38,20,0.22)'; ctx.lineWidth = 1.5;
       for (let y = 320; y < H; y += 34) {
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
       }
 
-      // Cozy patterned rug
       ctx.fillStyle = '#991b1b';
       ctx.beginPath(); ctx.ellipse(480, 428, 200, 62, 0, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3.5; ctx.stroke();
 
-      // Bar counter
       rr(305, 255, 350, 64, 12, '#6b3f23', '#3b2414', 2.5);
       rr(296, 246, 368, 18, 8, '#e5c198', '#3b2414', 2);
-      // Espresso machine + pastry dome
       rr(350, 202, 66, 46, 8, '#cbd5e1', '#334155', 2);
-      rr(368, 222, 22, 16, 4, '#1e293b');
       if (Math.random() < 0.09) steam.push({ x: 378, y: 198, vy: -0.75, a: 0.72, r: 4 });
-      ctx.fillStyle = 'rgba(224,242,254,0.45)';
-      ctx.beginPath(); ctx.arc(575, 246, 24, Math.PI, 0); ctx.fill();
-      ctx.fillStyle = '#f472b6';
-      ctx.beginPath(); ctx.arc(575, 240, 10, Math.PI, 0); ctx.fill();
-
       steam.forEach(s => {
         ctx.fillStyle = `rgba(255,255,255,${s.a})`;
         ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
       });
 
-      // Tables
       [[195, 456], [765, 456]].forEach(([tx, ty]) => {
-        ctx.fillStyle = 'rgba(0,0,0,0.2)';
-        ctx.beginPath(); ctx.ellipse(tx, ty + 18, 54, 14, 0, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#4b2e1e'; ctx.fillRect(tx - 6, ty - 18, 12, 34);
         ctx.fillStyle = '#d4a373';
         ctx.beginPath(); ctx.ellipse(tx, ty - 20, 56, 18, 0, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = '#5c3a21'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = '#fff'; ctx.fillRect(tx - 8, ty - 34, 16, 14);
-        ctx.strokeStyle = '#6b3f23'; ctx.beginPath(); ctx.arc(tx + 9, ty - 27, 4, -Math.PI / 2, Math.PI / 2); ctx.stroke();
       });
 
-      // Exit mat
       rr(EXIT_DOOR_CAFE.x, EXIT_DOOR_CAFE.y + 18, EXIT_DOOR_CAFE.w, 44, 10, '#3b2414', '#fbbf24', 2.5);
       ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 12px Segoe UI'; ctx.textAlign = 'center';
       ctx.fillText('← SALIR A PLAZA', EXIT_DOOR_CAFE.x + 65, EXIT_DOOR_CAFE.y + 44);
+    }
+
+    function drawForest() {
+      drawAuroraSky();
+      // Deep forest silhouettes
+      ctx.fillStyle = '#06332c';
+      for (let x = 0; x < W; x += 65) {
+        ctx.beginPath(); ctx.moveTo(x, 290); ctx.lineTo(x + 35, 165); ctx.lineTo(x + 70, 290); ctx.closePath(); ctx.fill();
+      }
+      // Forest snowy ground
+      const ground = ctx.createLinearGradient(0, 260, 0, H);
+      ground.addColorStop(0, '#d8f3ec'); ground.addColorStop(1, '#9fd9cc');
+      ctx.fillStyle = ground; ctx.fillRect(0, 260, W, H - 260);
+
+      // Cozy wood cabin
+      rr(600, 175, 220, 130, 10, '#6b3f23', '#3b2113', 3);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.moveTo(580, 182); ctx.lineTo(710, 118); ctx.lineTo(840, 182); ctx.closePath(); ctx.fill();
+      rr(640, 220, 48, 48, 6, '#fde68a', '#3b2113', 2);
+      rr(725, 225, 52, 80, 8, '#3b1f14', '#d97706', 2);
+
+      // Campfire in center
+      const fx = 470, fy = 390;
+      const fg = ctx.createRadialGradient(fx, fy, 8, fx, fy, 95);
+      fg.addColorStop(0, 'rgba(251,146,60,0.45)'); fg.addColorStop(1, 'rgba(251,146,60,0)');
+      ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(fx, fy, 95, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#5c3a21'; ctx.fillRect(fx - 22, fy, 44, 8);
+      const fh = Math.sin(time * 14) * 5;
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath(); ctx.moveTo(fx - 18, fy + 4); ctx.quadraticCurveTo(fx, fy - 42 + fh, fx + 18, fy + 4); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath(); ctx.moveTo(fx - 9, fy + 4); ctx.quadraticCurveTo(fx, fy - 24 - fh * 0.4, fx + 9, fy + 4); ctx.closePath(); ctx.fill();
+
+      drawTree(85, 315, 1.15, '#0b4a3e');
+      drawTree(195, 295, 0.95, '#0f5c4d');
+      drawTree(340, 290, 0.85, '#0b4a3e');
+      drawTree(885, 330, 1.15, '#0b4a3e');
+    }
+
+    function drawBeach() {
+      const sky = ctx.createLinearGradient(0, 0, 0, 250);
+      sky.addColorStop(0, '#0ea5e9'); sky.addColorStop(0.6, '#7dd3fc'); sky.addColorStop(1, '#fef3c7');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 255);
+
+      // Sun
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath(); ctx.arc(790, 95, 42, 0, Math.PI * 2); ctx.fill();
+
+      // Ocean
+      const sea = ctx.createLinearGradient(0, 235, 0, 345);
+      sea.addColorStop(0, '#0284c7'); sea.addColorStop(1, '#38bdf8');
+      ctx.fillStyle = sea; ctx.fillRect(0, 235, W, 115);
+      // Waves
+      ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 3;
+      for (let i = 0; i < 6; i++) {
+        const wy = 265 + i * 16;
+        const wx = (time * 22 + i * 140) % (W + 120) - 60;
+        ctx.beginPath(); ctx.moveTo(wx, wy); ctx.quadraticCurveTo(wx + 35, wy - 6, wx + 70, wy); ctx.stroke();
+      }
+
+      // Lighthouse
+      ctx.fillStyle = '#475569';
+      ctx.beginPath(); ctx.ellipse(160, 245, 70, 22, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(142, 130, 36, 112);
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(142, 160, 36, 20); ctx.fillRect(142, 200, 36, 20);
+      ctx.fillStyle = '#fef08a'; ctx.fillRect(146, 112, 28, 20);
+      ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.moveTo(138, 112); ctx.lineTo(160, 90); ctx.lineTo(182, 112); ctx.closePath(); ctx.fill();
+
+      // Snowy sandy beach
+      const sand = ctx.createLinearGradient(0, 325, 0, H);
+      sand.addColorStop(0, '#fde68a'); sand.addColorStop(1, '#f3d28c');
+      ctx.fillStyle = sand; ctx.fillRect(0, 325, W, H - 325);
+
+      // Beach umbrella
+      ctx.fillStyle = '#78350f'; ctx.fillRect(298, 275, 7, 105);
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath(); ctx.arc(302, 282, 58, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.moveTo(302, 224); ctx.lineTo(278, 282); ctx.lineTo(326, 282); ctx.closePath(); ctx.fill();
+    }
+
+    function drawCoins() {
+      const list = worldCoins[room];
+      if (!list) return;
+      list.forEach(c => {
+        if (c.got) return;
+        const bob = Math.sin(time * 5 + c.x) * 4;
+        ctx.fillStyle = 'rgba(0,0,0,0.18)';
+        ctx.beginPath(); ctx.ellipse(c.x, c.y + 8, 12, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fbbf24';
+        ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(c.x, c.y - 6 + bob, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 11px Segoe UI'; ctx.textAlign = 'center';
+        ctx.fillText('$', c.x, c.y - 2 + bob);
+      });
     }
 
     function drawHat(hat, yOff) {
       if (hat === 'beanie') {
         ctx.fillStyle = '#e11d48';
         ctx.beginPath(); ctx.arc(0, -45 + yOff, 17, Math.PI, 0); ctx.fill();
-        ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(0, -64 + yOff, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, -64 + yOff, 5.5, 0, Math.PI * 2); ctx.fill();
       } else if (hat === 'tophat') {
         ctx.fillStyle = '#111827';
         ctx.fillRect(-20, -48 + yOff, 40, 6);
         ctx.fillRect(-13, -72 + yOff, 26, 26);
-        ctx.fillStyle = '#dc2626';
-        ctx.fillRect(-13, -54 + yOff, 26, 4);
+        ctx.fillStyle = '#dc2626'; ctx.fillRect(-13, -54 + yOff, 26, 4);
       } else if (hat === 'crown') {
         ctx.fillStyle = '#fbbf24';
         ctx.beginPath();
@@ -761,31 +874,24 @@
 
       ctx.save();
       ctx.translate(p.x, p.y);
-
-      // Soft shadow
       ctx.fillStyle = 'rgba(0,0,0,0.22)';
       ctx.beginPath(); ctx.ellipse(0, 6, 23, 8.5, 0, 0, Math.PI * 2); ctx.fill();
 
       ctx.rotate(tilt);
-      // Feet
       ctx.fillStyle = '#f97316';
       ctx.beginPath(); ctx.ellipse(-10, 3, 9.5, 5, 0, 0, Math.PI * 2); ctx.ellipse(10, 3, 9.5, 5, 0, 0, Math.PI * 2); ctx.fill();
 
-      // Body
       ctx.fillStyle = p.color;
       ctx.beginPath(); ctx.ellipse(0, -18 + bob, 22.5, 24.5, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#f8fafc';
       ctx.beginPath(); ctx.ellipse(0, -14 + bob, 14.5, 17.5, 0, 0, Math.PI * 2); ctx.fill();
 
-      // Head
       ctx.fillStyle = p.color;
       ctx.beginPath(); ctx.arc(0, -39 + bob, 17.5, 0, Math.PI * 2); ctx.fill();
 
-      // Rosy cheeks
       ctx.fillStyle = 'rgba(251, 113, 133, 0.35)';
       ctx.beginPath(); ctx.ellipse(-9 + p.facing * 2, -35 + bob, 3.5, 2, 0, 0, Math.PI * 2); ctx.ellipse(9 + p.facing * 2, -35 + bob, 3.5, 2, 0, 0, Math.PI * 2); ctx.fill();
 
-      // Eyes (with blinking)
       if (isBlink) {
         ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
         ctx.beginPath();
@@ -799,11 +905,9 @@
         ctx.beginPath(); ctx.arc(-4 + p.facing * 3, -41 + bob, 2.2, 0, Math.PI * 2); ctx.arc(6 + p.facing * 3, -41 + bob, 2.2, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Beak
       ctx.fillStyle = '#f59e0b';
       ctx.beginPath(); ctx.moveTo(-5 + p.facing * 3, -35 + bob); ctx.lineTo(5 + p.facing * 3, -35 + bob); ctx.lineTo(p.facing * 4, -29 + bob); ctx.closePath(); ctx.fill();
 
-      // Flippers
       ctx.fillStyle = p.color;
       const waveAng = p.waving > 0 ? -1.1 + Math.sin(time * 18) * 0.48 : 0.35;
       ctx.save(); ctx.translate(-20, -24 + bob); ctx.rotate(waveAng);
@@ -811,29 +915,27 @@
       ctx.save(); ctx.translate(20, -24 + bob); ctx.rotate(-0.35);
       ctx.beginPath(); ctx.ellipse(0, 8, 6, 13, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
 
-      if (p.hasCoffee) {
+      if (p.itemHeld === 'coffee' || p.itemHeld === 'cocoa') {
         ctx.fillStyle = '#fff'; ctx.fillRect(16, -26 + bob, 11, 12);
-        ctx.fillStyle = '#78350f'; ctx.fillRect(17, -25 + bob, 9, 3);
+        ctx.fillStyle = p.itemHeld === 'coffee' ? '#78350f' : '#451a03';
+        ctx.fillRect(17, -25 + bob, 9, 3);
+      } else if (p.itemHeld === 'cupcake') {
+        ctx.fillStyle = '#d97706'; ctx.fillRect(16, -22 + bob, 12, 8);
+        ctx.fillStyle = '#f472b6'; ctx.beginPath(); ctx.arc(22, -23 + bob, 7, Math.PI, 0); ctx.fill();
       }
 
       drawHat(p.hat, bob);
       ctx.restore();
 
-      // Name pill
-      ctx.font = 'bold 12px Segoe UI';
-      ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(15,23,42,0.72)';
-      ctx.fillText(p.name, p.x + 1, p.y + 24);
-      ctx.fillStyle = '#fff';
-      ctx.fillText(p.name, p.x, p.y + 23);
+      ctx.font = 'bold 12px Segoe UI'; ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(15,23,42,0.72)'; ctx.fillText(p.name, p.x + 1, p.y + 24);
+      ctx.fillStyle = '#fff'; ctx.fillText(p.name, p.x, p.y + 23);
 
-      // Chat bubble
       if (p.chat && (p.chatTimer > 0 || p.timer > 0)) {
         ctx.font = 'bold 12px Segoe UI';
         const tw = ctx.measureText(p.chat).width + 24;
         rr(p.x - tw / 2, p.y - 104 + bob, tw, 28, 12, 'rgba(255,255,255,0.96)', '#cbd5e1', 1.8);
-        ctx.fillStyle = '#0f172a';
-        ctx.fillText(p.chat, p.x, p.y - 86 + bob);
+        ctx.fillStyle = '#0f172a'; ctx.fillText(p.chat, p.x, p.y - 86 + bob);
       }
     }
 
@@ -849,23 +951,33 @@
       const dx = player.tx - player.x, dy = player.ty - player.y;
       const dist = Math.hypot(dx, dy);
       if (dist > 3) {
-        const sp = 3.35;
+        const sp = 3.4;
         player.x += (dx / dist) * sp;
         player.y += (dy / dist) * sp;
         player.facing = dx >= 0 ? 1 : -1;
         player.walkPhase += 0.27;
       } else player.walkPhase = 0;
 
+      // Coin pickup
+      const listCoins = worldCoins[room];
+      if (listCoins) {
+        listCoins.forEach(c => {
+          if (!c.got && Math.hypot(player.x - c.x, player.y - c.y) < 32) {
+            c.got = true;
+            coins += 10;
+            updateCoinsUI();
+            spawnSparks(c.x, c.y, '#fbbf24', 12);
+            showHint('¡Recogiste +10 🪙!');
+          }
+        });
+      }
+
       if (player.waving > 0) player.waving--;
       if (player.chatTimer > 0) player.chatTimer--;
 
       for (let i = snowballs.length - 1; i >= 0; i--) {
-        const b = snowballs[i];
-        b.t += 0.016;
-        if (b.t >= b.dur) {
-          spawnSparks(b.tx, b.ty, '#e0f2fe', 10);
-          snowballs.splice(i, 1);
-        }
+        const b = snowballs[i]; b.t += 0.016;
+        if (b.t >= b.dur) { spawnSparks(b.tx, b.ty, '#e0f2fe', 10); snowballs.splice(i, 1); }
       }
       for (let i = ripples.length - 1; i >= 0; i--) {
         const r = ripples[i]; r.r += 1.4; r.a -= 0.035;
@@ -892,16 +1004,19 @@
     function render() {
       ctx.clearRect(0, 0, W, H);
       if (room === 'plaza') drawPlaza();
-      else drawCafe();
+      else if (room === 'cafe') drawCafe();
+      else if (room === 'forest') drawForest();
+      else drawBeach();
 
-      // Walk click ripples
+      drawCoins();
+
       ripples.forEach(r => {
         ctx.strokeStyle = `rgba(56,189,248,${r.a})`;
         ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.ellipse(r.x, r.y, r.r, r.r * 0.4, 0, 0, Math.PI * 2); ctx.stroke();
       });
 
-      const list = [...(room === 'plaza' ? plazaNPCs : cafeNPCs), player];
+      const list = [...(npcsByRoom[room] || []), player];
       list.sort((a, b) => a.y - b.y);
       list.forEach(drawPenguin);
 
@@ -914,930 +1029,12 @@
       });
 
       sparks.forEach(s => {
-        ctx.fillStyle = s.c;
-        ctx.globalAlpha = s.a;
+        ctx.fillStyle = s.c; ctx.globalAlpha = s.a;
         ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
         ctx.globalAlpha = 1;
       });
 
-      if (room === 'plaza') {
-        ctx.fillStyle = 'rgba(255,255,255,0.88)';
-        snowflakes.forEach(f => {
-          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
-        });
-      }
-
-      if (transitionAlpha > 0) {
-        ctx.fillStyle = `rgba(8, 16, 30, ${transitionAlpha})`;
-        ctx.fillRect(0, 0, W, H);
-      }
-
-      update();
-      requestAnimationFrame(render);
-    }
-
-    render();
-  </script>
-</body>
-</html>
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      overflow: hidden;
-      user-select: none;
-    }
-    #game-wrap {
-      position: relative;
-      width: min(96vw, 980px);
-      aspect-ratio: 16 / 10;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 28px 80px rgba(0,0,0,0.65), 0 0 0 4px rgba(255,255,255,0.16), 0 0 40px rgba(56,189,248,0.22);
-      background: #0f172a;
-    }
-    canvas { width: 100%; height: 100%; display: block; cursor: pointer; }
-
-    /* Top HUD */
-    .top-bar {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      right: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-    }
-    .room-badge {
-      pointer-events: auto;
-      background: linear-gradient(135deg, rgba(15,28,46,0.88), rgba(30,58,95,0.78));
-      backdrop-filter: blur(10px);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: 0.2px;
-      border: 1px solid rgba(255,255,255,0.26);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .top-actions { display: flex; gap: 8px; pointer-events: auto; }
-    .pill-btn {
-      background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.10));
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 8px 18px rgba(0,0,0,0.22);
-      transition: transform .15s, background .15s, box-shadow .15s;
-    }
-    .pill-btn:hover {
-      background: linear-gradient(135deg, rgba(56,189,248,0.55), rgba(37,99,235,0.5));
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(0,0,0,0.3);
-    }
-
-    /* Bottom Dock */
-    .dock {
-      position: absolute;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(10, 20, 35, 0.78);
-      backdrop-filter: blur(14px);
-      padding: 9px 13px;
-      border-radius: 18px;
-      border: 1px solid rgba(255,255,255,0.22);
-      box-shadow: 0 14px 35px rgba(0,0,0,0.42);
-      width: min(94%, 780px);
-    }
-    .dock input {
-      flex: 1;
-      min-width: 120px;
-      background: rgba(255,255,255,0.13);
-      border: 1px solid rgba(255,255,255,0.24);
-      color: #fff;
-      padding: 9px 14px;
-      border-radius: 12px;
-      outline: none;
-      font-size: 13px;
-      transition: border-color .15s, background .15s;
-    }
-    .dock input:focus { border-color: #7dd3fc; background: rgba(255,255,255,0.18); }
-    .dock input::placeholder { color: rgba(255,255,255,0.6); }
-    .icon-btn {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #fff;
-      border-radius: 12px;
-      padding: 8px 11px;
-      font-size: 15px;
-      cursor: pointer;
-      transition: background .15s, transform .12s;
-    }
-    .icon-btn:hover { background: rgba(255,255,255,0.28); transform: translateY(-2px); }
-    .icon-btn.active {
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #fff;
-      border-color: #bae6fd;
-      box-shadow: 0 0 14px rgba(56,189,248,0.55);
-    }
-
-    /* Wardrobe Panel */
-    .panel {
-      position: absolute;
-      top: 62px;
-      right: 14px;
-      width: 260px;
-      background: rgba(11, 22, 38, 0.9);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 18px;
-      padding: 14px;
-      display: none;
-      z-index: 10;
-      box-shadow: 0 18px 45px rgba(0,0,0,0.45);
-    }
-    .panel.open { display: block; animation: popIn .18s ease-out; }
-    @keyframes popIn { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .panel h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px; color: #bae6fd; }
-    .swatches { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
-    .swatch {
-      width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
-      border: 2px solid rgba(255,255,255,0.45); transition: transform .12s, box-shadow .12s;
-    }
-    .swatch:hover { transform: scale(1.16); box-shadow: 0 0 12px rgba(255,255,255,0.45); }
-    .hats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .hat-btn {
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 10px;
-      padding: 7px 4px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all .12s;
-    }
-    .hat-btn:hover { background: rgba(255,255,255,0.2); }
-    .hat-btn.active { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #271500; border-color: #fef3c7; }
-
-    /* Toast Hint */
-    #hint {
-      position: absolute;
-      top: 60px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(12, 24, 42, 0.88);
-      border: 1px solid rgba(125,211,252,0.4);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #e0f2fe;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity .25s;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-    }
-    #hint.show { opacity: 1; }
-  </style>
-</head>
-<body>
-  <div id="game-wrap">
-    <canvas id="game" width="960" height="600"></canvas>
-
-    <div class="top-bar">
-      <div class="room-badge" id="roomLabel">❄️ Plaza Aurora</div>
-      <div class="top-actions">
-        <button class="pill-btn" id="switchRoomBtn">☕ Entrar a Cafetería</button>
-        <button class="pill-btn" id="wardrobeBtn">🎨 Estilo</button>
-      </div>
-    </div>
-
-    <div id="hint">Haz clic en el suelo para caminar</div>
-
-    <div class="panel" id="wardrobePanel">
-      <h3>Color de tu pingüino</h3>
-      <div class="swatches" id="colorSwatches"></div>
-      <h3>Sombrero / Accesorio</h3>
-      <div class="hats" id="hatList"></div>
-    </div>
-
-    <div class="dock">
-      <input id="chatInput" type="text" maxlength="60" placeholder="Escribe un mensaje en el chat..." />
-      <button class="icon-btn" id="sendBtn" title="Enviar mensaje">💬</button>
-      <button class="icon-btn" id="snowBtn" title="Lanzar bola de nieve (Plaza)">❄️</button>
-      <button class="icon-btn" id="danceBtn" title="Bailar">💃</button>
-      <button class="icon-btn" id="emoteBtn" title="Saludar">👋</button>
-      <button class="icon-btn" id="coffeeBtn" title="Servirse café caliente" style="display:none;">☕</button>
-    </div>
-  </div>
-
-  <script>
-    const canvas = document.getElementById('game');
-    const ctx = canvas.getContext('2d');
-    const W = canvas.width, H = canvas.height;
-
-    const COLORS = ['#0ea5e9', '#2563eb', '#ef4444', '#10b981', '#8b5cf6', '#f59e0b', '#ec4899', '#1e293b'];
-    const HATS = [
-      { id: 'none', label: 'Ninguno' },
-      { id: 'beanie', label: 'Gorro' },
-      { id: 'tophat', label: 'Copa' },
-      { id: 'crown', label: 'Corona' },
-      { id: 'cap', label: 'Gorra' },
-      { id: 'chef', label: 'Chef' }
-    ];
-
-    let room = 'plaza';
-    let snowMode = false;
-    let time = 0;
-    let transitionAlpha = 0;
-    let transitioning = false;
-    let nextRoom = null;
-
-    const player = {
-      x: 470, y: 440, tx: 470, ty: 440,
-      color: COLORS[0],
-      hat: 'beanie',
-      name: 'Tú',
-      facing: 1,
-      dancing: false,
-      waving: 0,
-      hasCoffee: false,
-      chat: '',
-      chatTimer: 0,
-      walkPhase: 0,
-      blinkOffset: Math.random() * 100
-    };
-
-    const plazaNPCs = [
-      { x: 235, y: 420, color: '#ef4444', hat: 'cap', name: 'Pingu', facing: 1, chat: '¡Mira esas auroras! ✨', timer: 240, phase: 0.4, blinkOffset: 12 },
-      { x: 760, y: 435, color: '#8b5cf6', hat: 'crown', name: 'Lulu', facing: -1, chat: '¿Un chocolate caliente?', timer: 320, phase: 1.7, blinkOffset: 45 }
-    ];
-    const cafeNPCs = [
-      { x: 480, y: 270, color: '#10b981', hat: 'chef', name: 'Barista', facing: 1, chat: '¡Bienvenido! Pulsa ☕', timer: 260, phase: 0.9, blinkOffset: 20 },
-      { x: 230, y: 450, color: '#ec4899', hat: 'beanie', name: 'Mika', facing: 1, chat: 'La chimenea está deliciosa 🔥', timer: 360, phase: 2.3, blinkOffset: 65 }
-    ];
-
-    const snowballs = [];
-    const ripples = [];
-    const sparks = [];
-    const steam = [];
-    const chimneySmoke = [];
-    const snowflakes = Array.from({ length: 95 }, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      r: 1.2 + Math.random() * 2.8,
-      s: 0.55 + Math.random() * 1.45,
-      d: Math.random() * Math.PI * 2
-    }));
-    const stars = Array.from({ length: 38 }, () => ({
-      x: Math.random() * W, y: Math.random() * 175,
-      r: 0.8 + Math.random() * 1.8, p: Math.random() * Math.PI * 2
-    }));
-
-    const CAFE_DOOR_PLAZA = { x: 642, y: 215, w: 112, h: 115 };
-    const EXIT_DOOR_CAFE = { x: 415, y: 492, w: 130, h: 72 };
-
-    // Wardrobe UI
-    const swWrap = document.getElementById('colorSwatches');
-    COLORS.forEach(c => {
-      const b = document.createElement('div');
-      b.className = 'swatch';
-      b.style.background = c;
-      b.onclick = () => { player.color = c; spawnSparks(player.x, player.y - 25, '#fde68a', 10); };
-      swWrap.appendChild(b);
-    });
-    const hatWrap = document.getElementById('hatList');
-    HATS.forEach(h => {
-      const b = document.createElement('button');
-      b.className = 'hat-btn' + (player.hat === h.id ? ' active' : '');
-      b.textContent = h.label;
-      b.onclick = () => {
-        player.hat = h.id;
-        document.querySelectorAll('.hat-btn').forEach(el => el.classList.remove('active'));
-        b.classList.add('active');
-        spawnSparks(player.x, player.y - 52, '#bae6fd', 8);
-      };
-      hatWrap.appendChild(b);
-    });
-
-    const roomLabel = document.getElementById('roomLabel');
-    const switchRoomBtn = document.getElementById('switchRoomBtn');
-    const coffeeBtn = document.getElementById('coffeeBtn');
-    const snowBtn = document.getElementById('snowBtn');
-    const hintEl = document.getElementById('hint');
-
-    function showHint(text) {
-      hintEl.textContent = text;
-      hintEl.classList.add('show');
-      clearTimeout(showHint._t);
-      showHint._t = setTimeout(() => hintEl.classList.remove('show'), 2300);
-    }
-
-    function spawnSparks(x, y, color = '#fff', count = 10) {
-      for (let i = 0; i < count; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const sp = 1 + Math.random() * 2.8;
-        sparks.push({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 1, a: 1, r: 2 + Math.random() * 2.5, c: color });
-      }
-    }
-
-    function goToRoom(target) {
-      if (transitioning || room === target) return;
-      transitioning = true;
-      nextRoom = target;
-      snowMode = false;
-      snowBtn.classList.remove('active');
-    }
-
-    function applyRoomChange() {
-      room = nextRoom;
-      snowballs.length = 0;
-      ripples.length = 0;
-      if (room === 'cafe') {
-        player.x = 480; player.y = 468; player.tx = 480; player.ty = 468;
-        roomLabel.textContent = '☕ Cafetería Acogedora';
-        switchRoomBtn.textContent = '❄️ Salir a la Plaza';
-        coffeeBtn.style.display = 'inline-block';
-        snowBtn.style.display = 'none';
-        showHint('¡Estás dentro! Pulsa ☕ para servirte un café');
-      } else {
-        player.x = 695; player.y = 372; player.tx = 695; player.ty = 372;
-        roomLabel.textContent = '❄️ Plaza Aurora';
-        switchRoomBtn.textContent = '☕ Entrar a Cafetería';
-        coffeeBtn.style.display = 'none';
-        snowBtn.style.display = 'inline-block';
-        showHint('Haz clic en la puerta de la Cafetería para entrar');
-      }
-    }
-
-    switchRoomBtn.onclick = () => goToRoom(room === 'plaza' ? 'cafe' : 'plaza');
-    document.getElementById('wardrobeBtn').onclick = () => document.getElementById('wardrobePanel').classList.toggle('open');
-    document.getElementById('danceBtn').onclick = () => {
-      player.dancing = !player.dancing;
-      if (player.dancing) { player.waving = 0; spawnSparks(player.x, player.y - 20, '#fbbf24', 10); }
-    };
-    document.getElementById('emoteBtn').onclick = () => { player.waving = 95; player.dancing = false; };
-    snowBtn.onclick = () => {
-      snowMode = !snowMode;
-      snowBtn.classList.toggle('active', snowMode);
-      showHint(snowMode ? 'Modo nieve: haz clic donde quieras lanzar' : 'Modo caminar activado');
-    };
-    coffeeBtn.onclick = () => {
-      player.hasCoffee = true;
-      player.chat = '¡Qué delicia! ☕✨';
-      player.chatTimer = 190;
-      spawnSparks(player.x + 18, player.y - 24, '#fde68a', 12);
-    };
-
-    function sendChat() {
-      const input = document.getElementById('chatInput');
-      const txt = input.value.trim();
-      if (!txt) return;
-      player.chat = txt;
-      player.chatTimer = 250;
-      input.value = '';
-    }
-    document.getElementById('sendBtn').onclick = sendChat;
-    document.getElementById('chatInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendChat(); });
-
-    canvas.addEventListener('click', e => {
-      const rect = canvas.getBoundingClientRect();
-      const x = (e.clientX - rect.left) * (W / rect.width);
-      const y = (e.clientY - rect.top) * (H / rect.height);
-
-      if (room === 'plaza' && snowMode) {
-        snowballs.push({
-          sx: player.x, sy: player.y - 26,
-          tx: x, ty: y,
-          t: 0, dur: 0.42 + Math.hypot(x - player.x, y - player.y) / 1100
-        });
-        player.facing = x >= player.x ? 1 : -1;
-        return;
-      }
-
-      if (room === 'plaza') {
-        if (x >= CAFE_DOOR_PLAZA.x && x <= CAFE_DOOR_PLAZA.x + CAFE_DOOR_PLAZA.w &&
-            y >= CAFE_DOOR_PLAZA.y && y <= CAFE_DOOR_PLAZA.y + CAFE_DOOR_PLAZA.h) {
-          goToRoom('cafe');
-          return;
-        }
-        player.tx = Math.max(45, Math.min(W - 45, x));
-        player.ty = Math.max(305, Math.min(H - 65, y));
-      } else {
-        if (x >= EXIT_DOOR_CAFE.x && x <= EXIT_DOOR_CAFE.x + EXIT_DOOR_CAFE.w &&
-            y >= EXIT_DOOR_CAFE.y && y <= EXIT_DOOR_CAFE.y + EXIT_DOOR_CAFE.h) {
-          goToRoom('plaza');
-          return;
-        }
-        player.tx = Math.max(60, Math.min(W - 60, x));
-        player.ty = Math.max(320, Math.min(H - 70, y));
-      }
-      ripples.push({ x: player.tx, y: player.ty, r: 4, a: 0.85 });
-      player.dancing = false;
-    });
-
-    function rr(x, y, w, h, r, fill, stroke, lw = 2) {
-      ctx.beginPath();
-      ctx.roundRect(x, y, w, h, r);
-      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
-    }
-
-    function drawSnowman(x, y) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.fillStyle = 'rgba(0,0,0,0.16)';
-      ctx.beginPath(); ctx.ellipse(0, 10, 26, 8, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#f8fafc';
-      ctx.beginPath(); ctx.arc(0, -4, 22, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(0, -32, 16, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(0, -54, 12, 0, Math.PI * 2); ctx.fill();
-      // Scarf
-      ctx.fillStyle = '#ef4444';
-      rr(-14, -44, 28, 7, 3, '#ef4444');
-      ctx.fillRect(4, -42, 6, 16);
-      // Carrot nose & eyes
-      ctx.fillStyle = '#f97316';
-      ctx.beginPath(); ctx.moveTo(0, -55); ctx.lineTo(14, -52); ctx.lineTo(0, -50); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#0f172a';
-      ctx.beginPath(); ctx.arc(-4, -58, 1.8, 0, Math.PI * 2); ctx.arc(4, -58, 1.8, 0, Math.PI * 2); ctx.fill();
-      // Hat
-      ctx.fillRect(-15, -66, 30, 4);
-      ctx.fillRect(-9, -80, 18, 15);
-      ctx.restore();
-    }
-
-    function drawTree(x, y, s = 1) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(s, s);
-      ctx.fillStyle = 'rgba(0,0,0,0.18)';
-      ctx.beginPath(); ctx.ellipse(0, 10, 36, 10, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#5b3a29';
-      ctx.fillRect(-8, -14, 16, 24);
-      [[-12, 46, 38], [-38, 36, 32], [-60, 26, 26]].forEach(([ly, lw, lh]) => {
-        ctx.fillStyle = '#0f5c4d';
-        ctx.beginPath(); ctx.moveTo(0, ly - lh); ctx.lineTo(-lw, ly); ctx.lineTo(lw, ly); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#f0f9ff';
-        ctx.beginPath();
-        ctx.moveTo(0, ly - lh);
-        ctx.lineTo(-lw * 0.48, ly - lh * 0.45);
-        ctx.quadraticCurveTo(0, ly - lh * 0.28, lw * 0.48, ly - lh * 0.45);
-        ctx.closePath(); ctx.fill();
-      });
-      ctx.restore();
-    }
-
-    function drawLamp(x, y) {
-      const grad = ctx.createRadialGradient(x, y - 84, 5, x, y - 84, 78);
-      grad.addColorStop(0, 'rgba(254, 240, 138, 0.58)');
-      grad.addColorStop(1, 'rgba(254, 240, 138, 0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath(); ctx.arc(x, y - 84, 78, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(x - 4, y - 82, 8, 84);
-      ctx.fillStyle = '#fef08a';
-      ctx.beginPath(); ctx.arc(x, y - 86, 10, 0, Math.PI * 2); ctx.fill();
-    }
-
-    function drawPlaza() {
-      // Rich night-winter sky
-      const sky = ctx.createLinearGradient(0, 0, 0, 290);
-      sky.addColorStop(0, '#0f1f3d');
-      sky.addColorStop(0.55, '#2b5876');
-      sky.addColorStop(1, '#a7d3f5');
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, W, 300);
-
-      // Animated Aurora Borealis
-      ctx.save();
-      ctx.globalAlpha = 0.28;
-      for (let i = 0; i < 2; i++) {
-        const ag = ctx.createLinearGradient(0, 30, W, 150);
-        ag.addColorStop(0, 'rgba(52,211,153,0)');
-        ag.addColorStop(0.35, i === 0 ? '#34d399' : '#38bdf8');
-        ag.addColorStop(0.7, i === 0 ? '#818cf8' : '#a78bfa');
-        ag.addColorStop(1, 'rgba(56,189,248,0)');
-        ctx.fillStyle = ag;
-        ctx.beginPath();
-        ctx.moveTo(0, 95 + i * 25);
-        for (let x = 0; x <= W; x += 60) {
-          ctx.lineTo(x, 65 + i * 22 + Math.sin(x * 0.008 + time * 0.9 + i) * 24);
-        }
-        ctx.lineTo(W, 170); ctx.lineTo(0, 170); ctx.closePath(); ctx.fill();
-      }
-      ctx.restore();
-
-      // Twinkling stars
-      stars.forEach(st => {
-        ctx.fillStyle = `rgba(255,255,255,${0.35 + 0.65 * Math.abs(Math.sin(time * 2 + st.p))})`;
-        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
-      });
-
-      // Moon with soft glow
-      const mg = ctx.createRadialGradient(135, 72, 12, 135, 72, 70);
-      mg.addColorStop(0, 'rgba(255,249,219,0.9)');
-      mg.addColorStop(1, 'rgba(255,249,219,0)');
-      ctx.fillStyle = mg;
-      ctx.beginPath(); ctx.arc(135, 72, 70, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#fffbeb';
-      ctx.beginPath(); ctx.arc(135, 72, 26, 0, Math.PI * 2); ctx.fill();
-
-      // Layered mountains
-      ctx.fillStyle = '#5f87ad';
-      ctx.beginPath(); ctx.moveTo(0, 275); ctx.lineTo(140, 155); ctx.lineTo(290, 250); ctx.lineTo(460, 135); ctx.lineTo(660, 255); ctx.lineTo(840, 165); ctx.lineTo(W, 245); ctx.lineTo(W, 300); ctx.lineTo(0, 300); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#8dbbe0';
-      ctx.beginPath(); ctx.moveTo(0, 285); ctx.lineTo(190, 200); ctx.lineTo(380, 275); ctx.lineTo(540, 190); ctx.lineTo(760, 270); ctx.lineTo(W, 215); ctx.lineTo(W, 300); ctx.lineTo(0, 300); ctx.closePath(); ctx.fill();
-
-      // Snowy ground
-      const ground = ctx.createLinearGradient(0, 260, 0, H);
-      ground.addColorStop(0, '#eef7ff');
-      ground.addColorStop(1, '#b8dbf7');
-      ctx.fillStyle = ground;
-      ctx.fillRect(0, 260, W, H - 260);
-
-      // Ice skating plaza ring
-      const ice = ctx.createRadialGradient(480, 445, 20, 480, 445, 360);
-      ice.addColorStop(0, '#e0f2fe');
-      ice.addColorStop(0.8, '#bae6fd');
-      ice.addColorStop(1, '#93c5fd');
-      ctx.fillStyle = '#cbd5e1';
-      ctx.beginPath(); ctx.ellipse(480, 445, 365, 98, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = ice;
-      ctx.beginPath(); ctx.ellipse(480, 445, 345, 86, 0, 0, Math.PI * 2); ctx.fill();
-      // Subtle ice shine
-      ctx.fillStyle = 'rgba(255,255,255,0.45)';
-      ctx.beginPath(); ctx.ellipse(390, 420, 95, 16, -0.08, 0, Math.PI * 2); ctx.fill();
-
-      // Café exterior
-      const cx = 535, cy = 112;
-      // Chimney & smoke
-      rr(cx + 235, cy - 18, 34, 65, 4, '#6b3e26', '#3b2113');
-      if (Math.random() < 0.06) chimneySmoke.push({ x: cx + 252, y: cy - 22, r: 6, a: 0.55 });
-      chimneySmoke.forEach(s => {
-        ctx.fillStyle = `rgba(241,245,249,${s.a})`;
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-      });
-
-      rr(cx, cy + 48, 310, 176, 12, '#8b5739', '#452617', 3);
-      // Warm roof snow
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.moveTo(cx - 22, cy + 54);
-      ctx.quadraticCurveTo(cx + 155, cy - 30, cx + 332, cy + 54);
-      ctx.lineTo(cx + 320, cy + 70);
-      ctx.quadraticCurveTo(cx + 155, cy + 42, cx - 12, cy + 70);
-      ctx.closePath(); ctx.fill();
-
-      // Striped awning
-      for (let i = 0; i < 10; i++) {
-        ctx.fillStyle = i % 2 === 0 ? '#dc2626' : '#fff7ed';
-        ctx.fillRect(cx + 15 + i * 28, cy + 78, 28, 30);
-      }
-
-      // Glowing windows with inner warmth
-      [[cx + 22, cy + 126], [cx + 222, cy + 126]].forEach(([wx, wy]) => {
-        const wg = ctx.createRadialGradient(wx + 32, wy + 32, 6, wx + 32, wy + 32, 55);
-        wg.addColorStop(0, '#fef08a');
-        wg.addColorStop(1, '#f59e0b');
-        rr(wx, wy, 65, 65, 10, wg, '#452617', 3);
-        ctx.strokeStyle = '#452617'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(wx + 32, wy); ctx.lineTo(wx + 32, wy + 65); ctx.moveTo(wx, wy + 32); ctx.lineTo(wx + 65, wy + 32); ctx.stroke();
-      });
-
-      // Door
-      rr(CAFE_DOOR_PLAZA.x + 15, CAFE_DOOR_PLAZA.y + 15, 78, 106, 12, '#451a03', '#fde68a', 3);
-      ctx.fillStyle = '#fbbf24';
-      ctx.beginPath(); ctx.arc(CAFE_DOOR_PLAZA.x + 78, CAFE_DOOR_PLAZA.y + 72, 5, 0, Math.PI * 2); ctx.fill();
-
-      // Café Sign + Lights
-      rr(cx + 76, cy + 26, 158, 38, 10, '#3b1f14', '#fbbf24', 2.5);
-      ctx.fillStyle = '#fef3c7';
-      ctx.font = 'bold 16px Segoe UI';
-      ctx.textAlign = 'center';
-      ctx.fillText('☕ CAFETERÍA', cx + 155, cy + 51);
-
-      // Door pill prompt
-      rr(CAFE_DOOR_PLAZA.x + 10, CAFE_DOOR_PLAZA.y - 18, 88, 23, 8, 'rgba(15,23,42,0.88)', '#fbbf24', 1.5);
-      ctx.fillStyle = '#fef08a';
-      ctx.font = 'bold 11px Segoe UI';
-      ctx.fillText('ENTRAR →', CAFE_DOOR_PLAZA.x + 54, CAFE_DOOR_PLAZA.y - 2);
-
-      // Trees, Snowman, Lamps
-      drawTree(95, 315, 1.08);
-      drawTree(205, 298, 0.85);
-      drawSnowman(305, 330);
-      drawTree(890, 332, 1.02);
-      drawLamp(375, 315);
-      drawLamp(512, 315);
-    }
-
-    function drawCafe() {
-      // Cozy wooden walls
-      const wall = ctx.createLinearGradient(0, 0, 0, 300);
-      wall.addColorStop(0, '#4a2c18');
-      wall.addColorStop(1, '#7c4d29');
-      ctx.fillStyle = wall;
-      ctx.fillRect(0, 0, W, 300);
-
-      // String lights
-      ctx.strokeStyle = '#2d1a0e'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(0, 52); ctx.quadraticCurveTo(W / 2, 98, W, 52); ctx.stroke();
-      for (let i = 1; i <= 11; i++) {
-        const lx = i * (W / 12);
-        const ly = 52 + Math.sin((i / 12) * Math.PI) * 23;
-        ctx.fillStyle = 'rgba(254, 240, 138, 0.38)';
-        ctx.beginPath(); ctx.arc(lx, ly, 18, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fef08a';
-        ctx.beginPath(); ctx.arc(lx, ly, 5.5, 0, Math.PI * 2); ctx.fill();
-      }
-
-      // Snowy Window
-      rr(70, 92, 210, 128, 12, '#0ea5e9', '#3b2414', 4);
-      const wg = ctx.createLinearGradient(70, 92, 70, 220);
-      wg.addColorStop(0, '#1e3a5f'); wg.addColorStop(1, '#bae6fd');
-      rr(74, 96, 202, 120, 8, wg);
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(74, 186, 202, 30);
-      ctx.strokeStyle = '#3b2414'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.moveTo(175, 94); ctx.lineTo(175, 220); ctx.moveTo(72, 156); ctx.lineTo(278, 156); ctx.stroke();
-
-      // Fireplace on the right
-      rr(710, 118, 155, 178, 10, '#64748b', '#334155', 3);
-      rr(732, 182, 111, 114, 18, '#1e293b', '#475569', 2);
-      const fh = Math.sin(time * 12) * 5;
-      ctx.fillStyle = '#f97316';
-      ctx.beginPath(); ctx.moveTo(756, 286); ctx.quadraticCurveTo(788, 215 + fh, 820, 286); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#fde047';
-      ctx.beginPath(); ctx.moveTo(770, 286); ctx.quadraticCurveTo(788, 238 - fh * 0.5, 806, 286); ctx.closePath(); ctx.fill();
-      // Warm fireplace glow
-      const fg = ctx.createRadialGradient(788, 260, 10, 788, 260, 130);
-      fg.addColorStop(0, 'rgba(251,146,60,0.34)'); fg.addColorStop(1, 'rgba(251,146,60,0)');
-      ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(788, 260, 130, 0, Math.PI * 2); ctx.fill();
-
-      // Menu Chalkboard
-      rr(335, 92, 290, 112, 10, '#1f2937', '#d97706', 3.5);
-      ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 15px Segoe UI'; ctx.textAlign = 'center';
-      ctx.fillText('☕ MENÚ DE LA CAFETERÍA', 480, 120);
-      ctx.font = '13px Segoe UI'; ctx.fillStyle = '#e5e7eb'; ctx.textAlign = 'left';
-      ctx.fillText('• Café con leche ........... 5 🪙', 368, 147);
-      ctx.fillText('• Chocolate caliente ....... 6 🪙', 368, 169);
-      ctx.fillText('• Pastelito de nieve ....... 4 🪙', 368, 191);
-
-      // Wooden floor
-      ctx.fillStyle = '#a87446';
-      ctx.fillRect(0, 290, W, H - 290);
-      ctx.strokeStyle = 'rgba(65,38,20,0.22)'; ctx.lineWidth = 1.5;
-      for (let y = 320; y < H; y += 34) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-      }
-
-      // Cozy patterned rug
-      ctx.fillStyle = '#991b1b';
-      ctx.beginPath(); ctx.ellipse(480, 428, 200, 62, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3.5; ctx.stroke();
-
-      // Bar counter
-      rr(305, 255, 350, 64, 12, '#6b3f23', '#3b2414', 2.5);
-      rr(296, 246, 368, 18, 8, '#e5c198', '#3b2414', 2);
-      // Espresso machine + pastry dome
-      rr(350, 202, 66, 46, 8, '#cbd5e1', '#334155', 2);
-      rr(368, 222, 22, 16, 4, '#1e293b');
-      if (Math.random() < 0.09) steam.push({ x: 378, y: 198, vy: -0.75, a: 0.72, r: 4 });
-      ctx.fillStyle = 'rgba(224,242,254,0.45)';
-      ctx.beginPath(); ctx.arc(575, 246, 24, Math.PI, 0); ctx.fill();
-      ctx.fillStyle = '#f472b6';
-      ctx.beginPath(); ctx.arc(575, 240, 10, Math.PI, 0); ctx.fill();
-
-      steam.forEach(s => {
-        ctx.fillStyle = `rgba(255,255,255,${s.a})`;
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-      });
-
-      // Tables
-      [[195, 456], [765, 456]].forEach(([tx, ty]) => {
-        ctx.fillStyle = 'rgba(0,0,0,0.2)';
-        ctx.beginPath(); ctx.ellipse(tx, ty + 18, 54, 14, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#4b2e1e'; ctx.fillRect(tx - 6, ty - 18, 12, 34);
-        ctx.fillStyle = '#d4a373';
-        ctx.beginPath(); ctx.ellipse(tx, ty - 20, 56, 18, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#5c3a21'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = '#fff'; ctx.fillRect(tx - 8, ty - 34, 16, 14);
-        ctx.strokeStyle = '#6b3f23'; ctx.beginPath(); ctx.arc(tx + 9, ty - 27, 4, -Math.PI / 2, Math.PI / 2); ctx.stroke();
-      });
-
-      // Exit mat
-      rr(EXIT_DOOR_CAFE.x, EXIT_DOOR_CAFE.y + 18, EXIT_DOOR_CAFE.w, 44, 10, '#3b2414', '#fbbf24', 2.5);
-      ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 12px Segoe UI'; ctx.textAlign = 'center';
-      ctx.fillText('← SALIR A PLAZA', EXIT_DOOR_CAFE.x + 65, EXIT_DOOR_CAFE.y + 44);
-    }
-
-    function drawHat(hat, yOff) {
-      if (hat === 'beanie') {
-        ctx.fillStyle = '#e11d48';
-        ctx.beginPath(); ctx.arc(0, -45 + yOff, 17, Math.PI, 0); ctx.fill();
-        ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(0, -64 + yOff, 5.5, 0, Math.PI * 2); ctx.fill();
-      } else if (hat === 'tophat') {
-        ctx.fillStyle = '#111827';
-        ctx.fillRect(-20, -48 + yOff, 40, 6);
-        ctx.fillRect(-13, -72 + yOff, 26, 26);
-        ctx.fillStyle = '#dc2626';
-        ctx.fillRect(-13, -54 + yOff, 26, 4);
-      } else if (hat === 'crown') {
-        ctx.fillStyle = '#fbbf24';
-        ctx.beginPath();
-        ctx.moveTo(-15, -45 + yOff); ctx.lineTo(-17, -64 + yOff); ctx.lineTo(-6, -54 + yOff);
-        ctx.lineTo(0, -67 + yOff); ctx.lineTo(6, -54 + yOff); ctx.lineTo(17, -64 + yOff); ctx.lineTo(15, -45 + yOff);
-        ctx.closePath(); ctx.fill();
-      } else if (hat === 'cap') {
-        ctx.fillStyle = '#2563eb';
-        ctx.beginPath(); ctx.arc(0, -44 + yOff, 16, Math.PI, 0); ctx.fill();
-        ctx.fillRect(0, -46 + yOff, 24, 5);
-      } else if (hat === 'chef') {
-        ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(-7, -60 + yOff, 10, 0, Math.PI * 2); ctx.arc(7, -60 + yOff, 10, 0, Math.PI * 2); ctx.arc(0, -66 + yOff, 11, 0, Math.PI * 2); ctx.fill();
-        ctx.fillRect(-14, -55 + yOff, 28, 12);
-      }
-    }
-
-    function drawPenguin(p) {
-      const bob = p.dancing ? Math.abs(Math.sin(time * 9)) * -10 : Math.abs(Math.sin(p.phase || p.walkPhase)) * -3.5;
-      const tilt = p.dancing ? Math.sin(time * 9) * 0.14 : 0;
-      const isBlink = Math.sin(time * 1.4 + (p.blinkOffset || 0)) > 0.96;
-
-      ctx.save();
-      ctx.translate(p.x, p.y);
-
-      // Soft shadow
-      ctx.fillStyle = 'rgba(0,0,0,0.22)';
-      ctx.beginPath(); ctx.ellipse(0, 6, 23, 8.5, 0, 0, Math.PI * 2); ctx.fill();
-
-      ctx.rotate(tilt);
-      // Feet
-      ctx.fillStyle = '#f97316';
-      ctx.beginPath(); ctx.ellipse(-10, 3, 9.5, 5, 0, 0, Math.PI * 2); ctx.ellipse(10, 3, 9.5, 5, 0, 0, Math.PI * 2); ctx.fill();
-
-      // Body
-      ctx.fillStyle = p.color;
-      ctx.beginPath(); ctx.ellipse(0, -18 + bob, 22.5, 24.5, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#f8fafc';
-      ctx.beginPath(); ctx.ellipse(0, -14 + bob, 14.5, 17.5, 0, 0, Math.PI * 2); ctx.fill();
-
-      // Head
-      ctx.fillStyle = p.color;
-      ctx.beginPath(); ctx.arc(0, -39 + bob, 17.5, 0, Math.PI * 2); ctx.fill();
-
-      // Rosy cheeks
-      ctx.fillStyle = 'rgba(251, 113, 133, 0.35)';
-      ctx.beginPath(); ctx.ellipse(-9 + p.facing * 2, -35 + bob, 3.5, 2, 0, 0, Math.PI * 2); ctx.ellipse(9 + p.facing * 2, -35 + bob, 3.5, 2, 0, 0, Math.PI * 2); ctx.fill();
-
-      // Eyes (with blinking)
-      if (isBlink) {
-        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(-8 + p.facing * 2, -41 + bob); ctx.lineTo(-2 + p.facing * 2, -41 + bob);
-        ctx.moveTo(2 + p.facing * 2, -41 + bob); ctx.lineTo(8 + p.facing * 2, -41 + bob);
-        ctx.stroke();
-      } else {
-        ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.ellipse(-5 + p.facing * 2, -41 + bob, 4.5, 5.5, 0, 0, Math.PI * 2); ctx.ellipse(5 + p.facing * 2, -41 + bob, 4.5, 5.5, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#0f172a';
-        ctx.beginPath(); ctx.arc(-4 + p.facing * 3, -41 + bob, 2.2, 0, Math.PI * 2); ctx.arc(6 + p.facing * 3, -41 + bob, 2.2, 0, Math.PI * 2); ctx.fill();
-      }
-
-      // Beak
-      ctx.fillStyle = '#f59e0b';
-      ctx.beginPath(); ctx.moveTo(-5 + p.facing * 3, -35 + bob); ctx.lineTo(5 + p.facing * 3, -35 + bob); ctx.lineTo(p.facing * 4, -29 + bob); ctx.closePath(); ctx.fill();
-
-      // Flippers
-      ctx.fillStyle = p.color;
-      const waveAng = p.waving > 0 ? -1.1 + Math.sin(time * 18) * 0.48 : 0.35;
-      ctx.save(); ctx.translate(-20, -24 + bob); ctx.rotate(waveAng);
-      ctx.beginPath(); ctx.ellipse(0, 8, 6, 13, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-      ctx.save(); ctx.translate(20, -24 + bob); ctx.rotate(-0.35);
-      ctx.beginPath(); ctx.ellipse(0, 8, 6, 13, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-
-      if (p.hasCoffee) {
-        ctx.fillStyle = '#fff'; ctx.fillRect(16, -26 + bob, 11, 12);
-        ctx.fillStyle = '#78350f'; ctx.fillRect(17, -25 + bob, 9, 3);
-      }
-
-      drawHat(p.hat, bob);
-      ctx.restore();
-
-      // Name pill
-      ctx.font = 'bold 12px Segoe UI';
-      ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(15,23,42,0.72)';
-      ctx.fillText(p.name, p.x + 1, p.y + 24);
-      ctx.fillStyle = '#fff';
-      ctx.fillText(p.name, p.x, p.y + 23);
-
-      // Chat bubble
-      if (p.chat && (p.chatTimer > 0 || p.timer > 0)) {
-        ctx.font = 'bold 12px Segoe UI';
-        const tw = ctx.measureText(p.chat).width + 24;
-        rr(p.x - tw / 2, p.y - 104 + bob, tw, 28, 12, 'rgba(255,255,255,0.96)', '#cbd5e1', 1.8);
-        ctx.fillStyle = '#0f172a';
-        ctx.fillText(p.chat, p.x, p.y - 86 + bob);
-      }
-    }
-
-    function update() {
-      time += 0.016;
-      if (transitioning) {
-        transitionAlpha += 0.075;
-        if (transitionAlpha >= 1) { applyRoomChange(); transitioning = false; }
-      } else if (transitionAlpha > 0) {
-        transitionAlpha = Math.max(0, transitionAlpha - 0.075);
-      }
-
-      const dx = player.tx - player.x, dy = player.ty - player.y;
-      const dist = Math.hypot(dx, dy);
-      if (dist > 3) {
-        const sp = 3.35;
-        player.x += (dx / dist) * sp;
-        player.y += (dy / dist) * sp;
-        player.facing = dx >= 0 ? 1 : -1;
-        player.walkPhase += 0.27;
-      } else player.walkPhase = 0;
-
-      if (player.waving > 0) player.waving--;
-      if (player.chatTimer > 0) player.chatTimer--;
-
-      for (let i = snowballs.length - 1; i >= 0; i--) {
-        const b = snowballs[i];
-        b.t += 0.016;
-        if (b.t >= b.dur) {
-          spawnSparks(b.tx, b.ty, '#e0f2fe', 10);
-          snowballs.splice(i, 1);
-        }
-      }
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const r = ripples[i]; r.r += 1.4; r.a -= 0.035;
-        if (r.a <= 0) ripples.splice(i, 1);
-      }
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i]; s.x += s.vx; s.y += s.vy; s.vy += 0.08; s.a -= 0.03;
-        if (s.a <= 0) sparks.splice(i, 1);
-      }
-      for (let i = steam.length - 1; i >= 0; i--) {
-        const s = steam[i]; s.y += s.vy; s.r += 0.07; s.a -= 0.012;
-        if (s.a <= 0) steam.splice(i, 1);
-      }
-      for (let i = chimneySmoke.length - 1; i >= 0; i--) {
-        const s = chimneySmoke[i]; s.y -= 0.55; s.x += Math.sin(time + i) * 0.25; s.r += 0.14; s.a -= 0.0045;
-        if (s.a <= 0) chimneySmoke.splice(i, 1);
-      }
-      snowflakes.forEach(f => {
-        f.y += f.s; f.x += Math.sin(time + f.d) * 0.45;
-        if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
-      });
-    }
-
-    function render() {
-      ctx.clearRect(0, 0, W, H);
-      if (room === 'plaza') drawPlaza();
-      else drawCafe();
-
-      // Walk click ripples
-      ripples.forEach(r => {
-        ctx.strokeStyle = `rgba(56,189,248,${r.a})`;
-        ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.ellipse(r.x, r.y, r.r, r.r * 0.4, 0, 0, Math.PI * 2); ctx.stroke();
-      });
-
-      const list = [...(room === 'plaza' ? plazaNPCs : cafeNPCs), player];
-      list.sort((a, b) => a.y - b.y);
-      list.forEach(drawPenguin);
-
-      snowballs.forEach(b => {
-        const p = b.t / b.dur;
-        const x = b.sx + (b.tx - b.sx) * p;
-        const y = b.sy + (b.ty - b.sy) * p - Math.sin(p * Math.PI) * 90;
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(x, y, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      });
-
-      sparks.forEach(s => {
-        ctx.fillStyle = s.c;
-        ctx.globalAlpha = s.a;
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-        ctx.globalAlpha = 1;
-      });
-
-      if (room === 'plaza') {
+      if (room === 'plaza' || room === 'forest') {
         ctx.fillStyle = 'rgba(255,255,255,0.88)';
         snowflakes.forEach(f => {
           ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
