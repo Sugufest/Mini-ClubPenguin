@@ -19,7 +19,7 @@
     }
     #game-wrap {
       position: relative;
-      width: min(98vw, 1060px);
+      width: min(98vw, 1080px);
       aspect-ratio: 16 / 10;
       border-radius: 22px;
       overflow: hidden;
@@ -41,21 +41,26 @@
     .top-bar {
       position: absolute; top: 8px; left: 8px; right: 8px;
       display: flex; justify-content: space-between; align-items: center;
-      gap: 4px; pointer-events: none; flex-wrap: wrap; z-index: 12;
+      gap: 6px; pointer-events: none; z-index: 12;
     }
-    .left-hud, .top-actions { display: flex; align-items: center; gap: 4px; pointer-events: auto; flex-wrap: wrap; }
+    .left-hud, .top-actions {
+      display: flex; align-items: center; gap: 4px; pointer-events: auto;
+      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    }
+    .left-hud::-webkit-scrollbar, .top-actions::-webkit-scrollbar { display: none; }
     .room-badge, .coin-badge, .quest-badge {
       background: rgba(12, 24, 42, 0.88); backdrop-filter: blur(10px);
-      padding: 5px 10px; border-radius: 999px; font-weight: 800; font-size: 11.5px;
+      padding: 5px 9px; border-radius: 999px; font-weight: 800; font-size: 11px;
       border: 1px solid rgba(255,255,255,0.24); box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+      white-space: nowrap; flex-shrink: 0;
     }
     .coin-badge { border-color: rgba(251,191,36,0.6); color: #fef08a; }
     .quest-badge { border-color: rgba(52,211,153,0.55); color: #a7f3d0; }
     .pill-btn {
-      background: rgba(15, 28, 46, 0.82); color: #fff;
-      border: 1px solid rgba(255,255,255,0.26); padding: 5px 9px; border-radius: 999px;
-      font-size: 11px; font-weight: 700; cursor: pointer; backdrop-filter: blur(10px);
-      transition: transform .12s, background .15s;
+      background: rgba(15, 28, 46, 0.84); color: #fff;
+      border: 1px solid rgba(255,255,255,0.26); padding: 5px 8px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 700; cursor: pointer; backdrop-filter: blur(10px);
+      transition: transform .12s, background .15s; white-space: nowrap; flex-shrink: 0;
     }
     .pill-btn:hover { background: rgba(56,189,248,0.48); transform: translateY(-1px); }
     .pill-btn.active { background: linear-gradient(135deg, #38bdf8, #0284c7); border-color: #bae6fd; }
@@ -175,7 +180,7 @@
         <button class="pill-btn" data-room="beach">🏖️ Playa</button>
         <button class="pill-btn" data-room="disco">🪩 Disco</button>
         <button class="pill-btn" data-room="obs">🔮 Observatorio</button>
-        <button class="pill-btn" data-room="igloo">🏠 Mi Iglú</button>
+        <button class="pill-btn" data-room="igloo">🏠 Iglú</button>
         <button class="pill-btn" id="timeToggleBtn" title="Día / Noche">🌙</button>
         <button class="pill-btn" id="soundToggleBtn" title="Sonido">🔊</button>
         <button class="pill-btn staff-btn" id="staffBtn">🛡️ Staff</button>
@@ -194,7 +199,6 @@
       <div class="npc-choices" id="npcChoices"></div>
     </div>
 
-    <!-- Igloo Furniture Panel -->
     <div class="panel" id="iglooPanel" style="left: 8px; right: auto;">
       <h3>🏠 Decorar Mi Iglú</h3>
       <div class="grid2">
@@ -205,7 +209,6 @@
       <div class="grid2" id="furnitureList"></div>
     </div>
 
-    <!-- Staff Operator Panel -->
     <div class="panel" id="staffPanel" style="right: 8px;">
       <h3>🛡️ Panel de Operador / Staff</h3>
       <label style="font-size:11px; color:#cbd5e1;">Anuncio global (Megáfono):</label>
@@ -226,7 +229,6 @@
       <div id="questList" style="font-size:11px; line-height:1.5; color:#d1fae5;"></div>
     </div>
 
-    <!-- Wardrobe Panel -->
     <div class="panel" id="wardrobePanel">
       <h3>Tu Nombre</h3>
       <input class="name-input" id="nameInput" maxlength="16" value="Tú" />
@@ -242,7 +244,6 @@
       <div id="bagList" style="font-size:11.5px; color:#fde68a;">Vacía — compra en ☕ o habla con NPCs</div>
     </div>
 
-    <!-- Cafe Shop Panel -->
     <div class="panel" id="shopPanel" style="left: 8px; right: auto;">
       <h3>☕ Tienda de la Cafetería</h3>
       <div id="shopItems"></div>
@@ -344,7 +345,7 @@
         {
           x: 225, y: 420, color: '#ef4444', hat: 'cap', glasses: 'shades', name: 'Pingu', facing: 1,
           chat: '¡Haz clic para hablar!', timer: 240, phase: 0.4, blinkOffset: 12,
-          dialog: '¡Hola! Ya puedes entrar a tu propio iglú (🏠 Mi Iglú) y decorarlo como quieras.',
+          dialog: '¡Hola! Ya puedes entrar a tu propio iglú (🏠 Iglú) y decorarlo como quieras.',
           choices: [
             { label: '¿Dónde hay monedas?', reply: '¡En el Bosque Nevado y la Playa Helada! Recógelas y reaparecen.', reward: 0 },
             { label: '¡Dame un regalo!', reply: '¡Claro! Toma 15 monedas y unos audífonos de recuerdo.', reward: 15, gift: '🎧 Audífonos de Pingu' }
@@ -866,16 +867,13 @@
       const wall = ctx.createLinearGradient(0, 0, 0, 310);
       wall.addColorStop(0, '#1e3a5f'); wall.addColorStop(1, '#3b6998');
       ctx.fillStyle = wall; ctx.fillRect(0, 0, W, 310);
-      // Igloo dome arch
       ctx.fillStyle = '#e0f2fe';
       ctx.beginPath(); ctx.arc(480, 300, 360, Math.PI, 0); ctx.fill();
       ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 4; ctx.stroke();
-      // Snowy floor
       const floor = ctx.createLinearGradient(0, 295, 0, H);
       floor.addColorStop(0, '#f0f9ff'); floor.addColorStop(1, '#bae6fd');
       ctx.fillStyle = floor; ctx.fillRect(0, 295, W, H - 295);
 
-      // Placed furniture
       placedFurniture.forEach(f => {
         ctx.save(); ctx.translate(f.x, f.y);
         if (f.id === 'rug') {
@@ -956,7 +954,7 @@
         ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(-4 + p.facing * 3, -41 + bob, 2.2, 0, Math.PI * 2); ctx.arc(6 + p.facing * 3, -41 + bob, 2.2, 0, Math.PI * 2); ctx.fill();
       }
       if (p.glasses === 'shades') {
-        ctx.fillStyle = '#0f172a'; ctx.fillRect(-12 + p.facing * 2, -45 + bob, 10, 7); ctx.fillRect(2 + p.facing * 2, -45 + bob, 10, 7); ctx.fillRect(-2 + p.facing * 2, -43 + yOff, 4, 2);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(-12 + p.facing * 2, -45 + bob, 10, 7); ctx.fillRect(2 + p.facing * 2, -45 + bob, 10, 7); ctx.fillRect(-2 + p.facing * 2, -43 + bob, 4, 2);
       } else if (p.glasses === 'nerd') {
         ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.strokeRect(-11 + p.facing * 2, -45 + bob, 9, 7); ctx.strokeRect(2 + p.facing * 2, -45 + bob, 9, 7);
       } else if (p.glasses === 'star') {
