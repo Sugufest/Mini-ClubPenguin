@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mini Club Penguin ✨ Mega Actualización + NPCs + Staff</title>
+  <title>Mini Club Penguin ✨ Gran Actualización + Mi Iglú</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body {
@@ -19,122 +19,76 @@
     }
     #game-wrap {
       position: relative;
-      width: min(97vw, 1040px);
+      width: min(98vw, 1060px);
       aspect-ratio: 16 / 10;
       border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 28px 80px rgba(0,0,0,0.75), 0 0 0 4px rgba(255,255,255,0.16), 0 0 50px rgba(56,189,248,0.24);
+      box-shadow: 0 28px 80px rgba(0,0,0,0.75), 0 0 0 4px rgba(255,255,255,0.16), 0 0 55px rgba(56,189,248,0.25);
       background: #0f172a;
     }
     canvas { width: 100%; height: 100%; display: block; cursor: pointer; }
 
-    /* Staff Broadcast Banner */
     #broadcast {
-      position: absolute;
-      top: 48px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      background: linear-gradient(90deg, rgba(245,158,11,0.95), rgba(234,88,12,0.95));
-      color: #fff;
-      padding: 7px 20px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
-      border: 1px solid rgba(255,255,255,0.45);
-      opacity: 0;
-      pointer-events: none;
-      transition: all .28s ease;
-      z-index: 20;
-      max-width: 85%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      position: absolute; top: 46px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      background: linear-gradient(90deg, rgba(245,158,11,0.96), rgba(234,88,12,0.96));
+      color: #fff; padding: 6px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.45);
+      opacity: 0; pointer-events: none; transition: all .28s ease; z-index: 25;
+      max-width: 88%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     #broadcast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Top HUD */
     .top-bar {
-      position: absolute;
-      top: 9px; left: 9px; right: 9px;
+      position: absolute; top: 8px; left: 8px; right: 8px;
       display: flex; justify-content: space-between; align-items: center;
-      gap: 5px; pointer-events: none; flex-wrap: wrap;
-      z-index: 12;
+      gap: 4px; pointer-events: none; flex-wrap: wrap; z-index: 12;
     }
-    .left-hud, .top-actions { display: flex; align-items: center; gap: 5px; pointer-events: auto; flex-wrap: wrap; }
+    .left-hud, .top-actions { display: flex; align-items: center; gap: 4px; pointer-events: auto; flex-wrap: wrap; }
     .room-badge, .coin-badge, .quest-badge {
-      background: rgba(12, 24, 42, 0.88);
-      backdrop-filter: blur(10px);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 12px;
-      border: 1px solid rgba(255,255,255,0.24);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+      background: rgba(12, 24, 42, 0.88); backdrop-filter: blur(10px);
+      padding: 5px 10px; border-radius: 999px; font-weight: 800; font-size: 11.5px;
+      border: 1px solid rgba(255,255,255,0.24); box-shadow: 0 6px 16px rgba(0,0,0,0.28);
     }
     .coin-badge { border-color: rgba(251,191,36,0.6); color: #fef08a; }
     .quest-badge { border-color: rgba(52,211,153,0.55); color: #a7f3d0; }
     .pill-btn {
-      background: rgba(15, 28, 46, 0.8);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.26);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      backdrop-filter: blur(10px);
+      background: rgba(15, 28, 46, 0.82); color: #fff;
+      border: 1px solid rgba(255,255,255,0.26); padding: 5px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; cursor: pointer; backdrop-filter: blur(10px);
       transition: transform .12s, background .15s;
     }
     .pill-btn:hover { background: rgba(56,189,248,0.48); transform: translateY(-1px); }
     .pill-btn.active { background: linear-gradient(135deg, #38bdf8, #0284c7); border-color: #bae6fd; }
     .pill-btn.staff-btn.active { background: linear-gradient(135deg, #f59e0b, #dc2626); border-color: #fde68a; }
 
-    /* Bottom Dock */
     .dock {
-      position: absolute;
-      bottom: 9px; left: 50%; transform: translateX(-50%);
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
       display: flex; align-items: center; gap: 5px;
-      background: rgba(10, 20, 35, 0.85);
-      backdrop-filter: blur(14px);
-      padding: 6px 9px;
-      border-radius: 18px;
-      border: 1px solid rgba(255,255,255,0.22);
-      box-shadow: 0 14px 35px rgba(0,0,0,0.45);
-      width: min(97%, 960px);
-      overflow-x: auto;
-      z-index: 12;
+      background: rgba(10, 20, 35, 0.86); backdrop-filter: blur(14px);
+      padding: 6px 9px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 14px 35px rgba(0,0,0,0.45); width: min(98%, 980px);
+      overflow-x: auto; z-index: 12;
     }
     .dock input {
-      flex: 1; min-width: 105px;
-      background: rgba(255,255,255,0.13);
-      border: 1px solid rgba(255,255,255,0.24);
-      color: #fff; padding: 6px 11px; border-radius: 11px;
-      outline: none; font-size: 12.5px;
+      flex: 1; min-width: 100px; background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.24); color: #fff; padding: 6px 11px;
+      border-radius: 11px; outline: none; font-size: 12px;
     }
     .dock input::placeholder { color: rgba(255,255,255,0.6); }
     .icon-btn {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #fff; border-radius: 10px;
-      padding: 6px 8px; font-size: 14px; cursor: pointer;
-      transition: background .15s, transform .12s;
-      flex-shrink: 0;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; border-radius: 10px; padding: 6px 8px; font-size: 14px;
+      cursor: pointer; transition: background .15s, transform .12s; flex-shrink: 0;
     }
     .icon-btn:hover { background: rgba(255,255,255,0.28); transform: translateY(-2px); }
     .icon-btn.active { background: linear-gradient(135deg, #38bdf8, #0284c7); border-color: #bae6fd; }
 
-    /* Side Panels */
     .panel {
-      position: absolute; top: 48px; right: 9px; width: 278px;
-      background: rgba(11, 22, 38, 0.95);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.24);
-      border-radius: 18px; padding: 12px;
-      display: none; z-index: 18;
-      box-shadow: 0 18px 45px rgba(0,0,0,0.55);
-      max-height: 76%; overflow-y: auto;
+      position: absolute; top: 46px; right: 8px; width: 282px;
+      background: rgba(11, 22, 38, 0.95); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.24); border-radius: 18px; padding: 12px;
+      display: none; z-index: 18; box-shadow: 0 18px 45px rgba(0,0,0,0.55);
+      max-height: 77%; overflow-y: auto;
     }
     .panel.open { display: block; animation: popIn .16s ease-out; }
     @keyframes popIn { from { opacity: 0; transform: translateY(-5px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -154,19 +108,16 @@
     .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin-bottom: 7px; }
     .mini-btn {
       background: rgba(255,255,255,0.1); color: #fff;
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 9px; padding: 6px 4px; font-size: 11px; font-weight: 700; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 9px;
+      padding: 6px 4px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
     .mini-btn:hover { background: rgba(255,255,255,0.2); }
     .mini-btn.active { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #271500; border-color: #fef3c7; }
     .staff-act {
       background: linear-gradient(135deg, rgba(245,158,11,0.25), rgba(220,38,38,0.25));
-      border: 1px solid rgba(251,191,36,0.45);
-      color: #fef3c7; border-radius: 9px; padding: 6px 6px;
-      font-size: 11px; font-weight: 700; cursor: pointer;
+      border: 1px solid rgba(251,191,36,0.45); color: #fef3c7;
+      border-radius: 9px; padding: 6px 6px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
-    .staff-act:hover { filter: brightness(1.15); }
-
     .shop-item {
       display: flex; justify-content: space-between; align-items: center;
       background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
@@ -179,21 +130,11 @@
       border: none; border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
 
-    /* NPC Dialogue Modal */
     #npcDialog {
-      position: absolute;
-      bottom: 62px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(92%, 560px);
-      background: rgba(10, 20, 36, 0.96);
-      backdrop-filter: blur(16px);
-      border: 2px solid #7dd3fc;
-      border-radius: 18px;
-      padding: 13px 15px;
-      display: none;
-      z-index: 22;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+      position: absolute; bottom: 58px; left: 50%; transform: translateX(-50%);
+      width: min(92%, 580px); background: rgba(10, 20, 36, 0.96);
+      backdrop-filter: blur(16px); border: 2px solid #7dd3fc; border-radius: 18px;
+      padding: 13px 15px; display: none; z-index: 22; box-shadow: 0 20px 50px rgba(0,0,0,0.65);
     }
     #npcDialog.open { display: block; animation: popIn .16s ease-out; }
     .npc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
@@ -203,13 +144,12 @@
     .npc-choices { display: flex; flex-wrap: wrap; gap: 6px; }
     .choice-btn {
       background: rgba(56,189,248,0.2); border: 1px solid rgba(125,211,252,0.5);
-      color: #e0f2fe; border-radius: 10px; padding: 6px 10px;
-      font-size: 12px; font-weight: 700; cursor: pointer; transition: background .12s;
+      color: #e0f2fe; border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .choice-btn:hover { background: rgba(56,189,248,0.42); }
 
     #hint {
-      position: absolute; top: 52px; left: 50%; transform: translateX(-50%);
+      position: absolute; top: 48px; left: 50%; transform: translateX(-50%);
       background: rgba(12, 24, 42, 0.92); border: 1px solid rgba(125,211,252,0.5);
       padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
       color: #e0f2fe; pointer-events: none; opacity: 0; transition: opacity .25s; z-index: 15;
@@ -220,14 +160,13 @@
 <body>
   <div id="game-wrap">
     <canvas id="game" width="960" height="600"></canvas>
-
     <div id="broadcast">📢 ¡Anuncio del Staff!</div>
 
     <div class="top-bar">
       <div class="left-hud">
         <div class="room-badge" id="roomLabel">❄️ Plaza Aurora</div>
-        <div class="coin-badge" id="coinLabel">🪙 100</div>
-        <div class="quest-badge" id="questLabel">⭐ Misiones: 0/4</div>
+        <div class="coin-badge" id="coinLabel">🪙 120</div>
+        <div class="quest-badge" id="questLabel">⭐ Misiones: 0/5</div>
       </div>
       <div class="top-actions">
         <button class="pill-btn active" data-room="plaza">❄️ Plaza</button>
@@ -236,6 +175,7 @@
         <button class="pill-btn" data-room="beach">🏖️ Playa</button>
         <button class="pill-btn" data-room="disco">🪩 Disco</button>
         <button class="pill-btn" data-room="obs">🔮 Observatorio</button>
+        <button class="pill-btn" data-room="igloo">🏠 Mi Iglú</button>
         <button class="pill-btn" id="timeToggleBtn" title="Día / Noche">🌙</button>
         <button class="pill-btn" id="soundToggleBtn" title="Sonido">🔊</button>
         <button class="pill-btn staff-btn" id="staffBtn">🛡️ Staff</button>
@@ -245,7 +185,6 @@
 
     <div id="hint">Haz clic en un NPC para hablar o en el suelo para caminar</div>
 
-    <!-- NPC Dialogue Box -->
     <div id="npcDialog">
       <div class="npc-header">
         <div class="npc-title" id="npcName">NPC</div>
@@ -255,11 +194,22 @@
       <div class="npc-choices" id="npcChoices"></div>
     </div>
 
+    <!-- Igloo Furniture Panel -->
+    <div class="panel" id="iglooPanel" style="left: 8px; right: auto;">
+      <h3>🏠 Decorar Mi Iglú</h3>
+      <div class="grid2">
+        <button class="mini-btn active" id="decorToggleBtn">🔨 Colocar: ON</button>
+        <button class="mini-btn" id="clearFurnitureBtn">🗑️ Limpiar</button>
+      </div>
+      <h3>Elige un mueble y haz clic en el suelo</h3>
+      <div class="grid2" id="furnitureList"></div>
+    </div>
+
     <!-- Staff Operator Panel -->
-    <div class="panel" id="staffPanel" style="right: 9px;">
+    <div class="panel" id="staffPanel" style="right: 8px;">
       <h3>🛡️ Panel de Operador / Staff</h3>
       <label style="font-size:11px; color:#cbd5e1;">Anuncio global (Megáfono):</label>
-      <input class="name-input" id="announceInput" maxlength="70" placeholder="Ej: ¡Evento especial en la Disco!" />
+      <input class="name-input" id="announceInput" maxlength="70" placeholder="Ej: ¡Bienvenidos a la fiesta del Staff!" />
       <button class="mini-btn active" id="announceBtn" style="width:100%; margin-bottom:8px;">📢 Enviar Anuncio</button>
 
       <h3>Acciones de Operador</h3>
@@ -273,7 +223,7 @@
       </div>
 
       <h3>Misiones de la Isla</h3>
-      <div id="questList" style="font-size:11.5px; line-height:1.5; color:#d1fae5;"></div>
+      <div id="questList" style="font-size:11px; line-height:1.5; color:#d1fae5;"></div>
     </div>
 
     <!-- Wardrobe Panel -->
@@ -282,18 +232,18 @@
       <input class="name-input" id="nameInput" maxlength="16" value="Tú" />
       <h3>Color del pingüino</h3>
       <div class="swatches" id="colorSwatches"></div>
-      <h3>Sombrero</h3>
+      <h3>Sombrero / Orejas</h3>
       <div class="grid3" id="hatList"></div>
       <h3>Mascota (Puffle)</h3>
       <div class="grid3" id="puffleList"></div>
       <h3>Gafas</h3>
-      <div class="grid3" id="glassesList"></div>
+      <div class="grid2" id="glassesList"></div>
       <h3>Mochila / Objetos</h3>
-      <div id="bagList" style="font-size:12px; color:#fde68a;">Vacía — compra en ☕ o habla con NPCs</div>
+      <div id="bagList" style="font-size:11.5px; color:#fde68a;">Vacía — compra en ☕ o habla con NPCs</div>
     </div>
 
     <!-- Cafe Shop Panel -->
-    <div class="panel" id="shopPanel" style="left: 9px; right: auto;">
+    <div class="panel" id="shopPanel" style="left: 8px; right: auto;">
       <h3>☕ Tienda de la Cafetería</h3>
       <div id="shopItems"></div>
     </div>
@@ -309,6 +259,7 @@
       <button class="icon-btn" id="emoteBtn" title="Saludar">👋</button>
       <button class="icon-btn" id="heartBtn" title="Corazón">❤️</button>
       <button class="icon-btn" id="fishBtn" title="Pescar monedas (Playa)" style="display:none;">🎣</button>
+      <button class="icon-btn" id="iglooBtn" title="Decorar Iglú" style="display:none;">🏠</button>
       <button class="icon-btn" id="shopBtn" title="Comprar en Cafetería" style="display:none;">🛒</button>
     </div>
   </div>
@@ -318,11 +269,12 @@
     const ctx = canvas.getContext('2d');
     const W = canvas.width, H = canvas.height;
 
-    const COLORS = ['#0ea5e9', '#2563eb', '#ef4444', '#10b981', '#8b5cf6', '#f59e0b', '#ec4899', '#1e293b', '#14b8a6', '#f43f5e'];
+    const COLORS = ['#0ea5e9', '#2563eb', '#ef4444', '#10b981', '#8b5cf6', '#f59e0b', '#ec4899', '#1e293b', '#14b8a6', '#f43f5e', '#a855f7'];
     const HATS = [
       { id: 'none', label: 'Ninguno' }, { id: 'beanie', label: 'Gorro' }, { id: 'tophat', label: 'Copa' },
       { id: 'crown', label: 'Corona' }, { id: 'cap', label: 'Gorra' }, { id: 'chef', label: 'Chef' },
-      { id: 'party', label: 'Fiesta' }, { id: 'wizard', label: 'Mago' }, { id: 'pirate', label: 'Pirata' }
+      { id: 'party', label: 'Fiesta' }, { id: 'wizard', label: 'Mago' }, { id: 'pirate', label: 'Pirata' },
+      { id: 'cat', label: 'Gato' }, { id: 'headphones', label: 'Audio' }
     ];
     const PUFFLES = [
       { id: 'none', label: 'Ninguno', color: null }, { id: 'red', label: 'Rojo', color: '#ef4444' },
@@ -330,33 +282,39 @@
       { id: 'gold', label: 'Dorado', color: '#fbbf24' }, { id: 'green', label: 'Verde', color: '#10b981' }
     ];
     const GLASSES = [
-      { id: 'none', label: 'Sin gafas' }, { id: 'shades', label: 'Sol' }, { id: 'nerd', label: 'Lectura' }
+      { id: 'none', label: 'Sin gafas' }, { id: 'shades', label: 'Sol' },
+      { id: 'nerd', label: 'Lectura' }, { id: 'star', label: 'Estrella' }
     ];
     const SHOP_MENU = [
       { id: 'coffee', name: '☕ Café con leche', price: 5, msg: '¡Mmm, qué buen café! ☕' },
       { id: 'cocoa', name: '🍫 Chocolate caliente', price: 6, msg: '¡Chocolate calientito! 🍫' },
       { id: 'berry', name: '🥤 Batido de mora', price: 7, msg: '¡Refrescante batido! 🥤' },
       { id: 'cupcake', name: '🧁 Pastelito de nieve', price: 4, msg: '¡Delicioso pastelito! 🧁' },
-      { id: 'pizza', name: '🍕 Rebanada de pizza', price: 8, msg: '¡Pizza recién hecha! 🍕' }
+      { id: 'pizza', name: '🍕 Rebanada de pizza', price: 8, msg: '¡Pizza recién hecha! 🍕' },
+      { id: 'donut', name: '🍩 Dona glaseada', price: 5, msg: '¡Qué dona tan rica! 🍩' }
+    ];
+    const FURNITURE_TYPES = [
+      { id: 'rug', label: '🟦 Alfombra' },
+      { id: 'sofa', label: '🛋️ Sofá' },
+      { id: 'lamp', label: '💡 Lámpara' },
+      { id: 'tree', label: '🎄 Árbol' },
+      { id: 'table', label: '🍰 Mesa Snacks' }
     ];
 
     let room = 'plaza';
-    let coins = 100;
-    let isNight = true;
-    let soundOn = true;
-    let snowMode = false;
-    let isStaff = true;
-    let turboMode = false;
-    let time = 0;
-    let transitionAlpha = 0, transitioning = false, nextRoom = null;
+    let coins = 120;
+    let isNight = true, soundOn = true, snowMode = false, isStaff = true, turboMode = false, decorMode = true;
+    let selectedFurniture = 'sofa';
+    let time = 0, transitionAlpha = 0, transitioning = false, nextRoom = null;
+
+    const placedFurniture = [
+      { id: 'rug', x: 480, y: 430 },
+      { id: 'sofa', x: 340, y: 380 },
+      { id: 'lamp', x: 630, y: 375 }
+    ];
 
     const bag = new Set();
-    const quests = {
-      talked: false,
-      bought: false,
-      danced: false,
-      explored: new Set(['plaza'])
-    };
+    const quests = { talked: false, bought: false, danced: false, decorated: false, explored: new Set(['plaza']) };
 
     let audioCtx = null;
     function beep(freq = 520, dur = 0.08, type = 'sine', vol = 0.06) {
@@ -385,20 +343,20 @@
       plaza: [
         {
           x: 225, y: 420, color: '#ef4444', hat: 'cap', glasses: 'shades', name: 'Pingu', facing: 1,
-          chat: '¡Haz clic en mí para platicar!', timer: 240, phase: 0.4, blinkOffset: 12,
-          dialog: '¡Hola! Soy Pingu. La Plaza está increíble con estas auroras. ¿Qué hacemos hoy?',
+          chat: '¡Haz clic para hablar!', timer: 240, phase: 0.4, blinkOffset: 12,
+          dialog: '¡Hola! Ya puedes entrar a tu propio iglú (🏠 Mi Iglú) y decorarlo como quieras.',
           choices: [
-            { label: '¿Dónde hay monedas?', reply: '¡En el Bosque Nevado y en la Playa Helada! También reaparecen solas.', reward: 0 },
-            { label: '¡Dame un tip!', reply: '¡Usa el botón 🛡️ Staff arriba para lanzar anuncios o lluvia de monedas!', reward: 10 }
+            { label: '¿Dónde hay monedas?', reply: '¡En el Bosque Nevado y la Playa Helada! Recógelas y reaparecen.', reward: 0 },
+            { label: '¡Dame un regalo!', reply: '¡Claro! Toma 15 monedas y unos audífonos de recuerdo.', reward: 15, gift: '🎧 Audífonos de Pingu' }
           ]
         },
         {
           x: 760, y: 435, color: '#8b5cf6', hat: 'crown', glasses: 'none', name: 'Lulu', facing: -1,
           chat: '¡Platica conmigo!', timer: 320, phase: 1.7, blinkOffset: 45,
-          dialog: '¡Qué elegancia! Estaba pensando en ir a la Disco o mirar las estrellas en el Observatorio.',
+          dialog: '¡Me encanta la actualización! ¿Ya probaste el Observatorio o tu iglú?',
           choices: [
-            { label: '¿Cómo es la Disco?', reply: '¡Tiene bola de espejos, luces de colores y DJ Pingu poniendo ritmo!', reward: 0 },
-            { label: '¡Toma este regalo!', reply: '¡Por ser tan buena onda, toma 15 monedas y una galleta!', reward: 15, gift: '🧁 Pastelito de regalo' }
+            { label: '¿Qué hay en el Observatorio?', reply: '¡Estrellas fugaces y el telescopio! Astro te da monedas si pides un deseo.', reward: 0 },
+            { label: '¡Te regalo 15 🪙!', reply: '¡Toma 15 monedas para tus muebles del iglú!', reward: 15 }
           ]
         }
       ],
@@ -406,28 +364,36 @@
         {
           x: 480, y: 270, color: '#10b981', hat: 'chef', glasses: 'none', name: 'Barista', facing: 1,
           chat: '¡Pídeme algo o haz clic!', timer: 260, phase: 0.9, blinkOffset: 20,
-          dialog: '¡Bienvenido a la Cafetería! Tenemos café, chocolate, batido de mora, pastelitos y pizza.',
+          dialog: '¡Bienvenido! Ahora también tenemos donas glaseadas además del café y el batido.',
           choices: [
-            { label: '¿Cuál es tu favorito?', reply: '¡El chocolate caliente junto a la chimenea nunca falla!', reward: 5 },
-            { label: 'Abrir tienda 🛒', reply: '¡Listo! Pulsa el botón 🛒 abajo para elegir lo que quieras.', reward: 0, openShop: true }
+            { label: 'Abrir tienda 🛒', reply: '¡Abre la tienda con 🛒 y elige lo que más te guste!', reward: 0, openShop: true },
+            { label: '¡Un café gratis!', reply: '¡Por ser parte del Staff, toma 10 monedas de propina!', reward: 10 }
           ]
         },
         {
-          x: 220, y: 450, color: '#ec4899', hat: 'beanie', glasses: 'nerd', name: 'Mika', facing: 1,
-          chat: '¡Hola! ¿Charlamos?', timer: 360, phase: 2.3, blinkOffset: 65,
-          dialog: 'Me encanta leer aquí mientras cae la nieve afuera de la ventana.',
+          x: 220, y: 450, color: '#ec4899', hat: 'cat', glasses: 'nerd', name: 'Mika', facing: 1,
+          chat: '¡Miau! ¿Charlamos?', timer: 360, phase: 2.3, blinkOffset: 65,
+          dialog: '¡Las orejas de gato están de moda en la isla! ¿Ya las probaste en Estilo?',
           choices: [
-            { label: '¿Qué lees?', reply: '¡Historias de pingüinos exploradores de la isla!', reward: 10 }
+            { label: '¡Qué lindas orejas!', reply: '¡Gracias! Toma 10 monedas y un cupcake.', reward: 10, gift: '🧁 Cupcake de Mika' }
           ]
         }
       ],
       forest: [
         {
           x: 270, y: 430, color: '#f59e0b', hat: 'wizard', glasses: 'none', name: 'Nori', facing: 1,
-          chat: '¡El bosque guarda secretos!', timer: 280, phase: 1.1, blinkOffset: 30,
-          dialog: '¡Saludos, viajero! Este bosque es mágico y las monedas brotan cada pocos segundos.',
+          chat: '¡El bosque es mágico!', timer: 280, phase: 1.1, blinkOffset: 30,
+          dialog: '¡Saludos! Las monedas brotan solas cada 10 segundos en el bosque.',
           choices: [
-            { label: '¿Hay algún truco?', reply: '¡Activa ⚡ Turbo en el panel Staff para recorrer el bosque volando!', reward: 15 }
+            { label: 'Cuéntame un secreto', reply: '¡En el panel Staff puedes lanzar lluvia de monedas o activar Turbo!', reward: 15 }
+          ]
+        },
+        {
+          x: 720, y: 440, color: '#14b8a6', hat: 'beanie', glasses: 'none', name: 'Kira', facing: -1,
+          chat: '¡Hola explorador!', timer: 300, phase: 1.8, blinkOffset: 40,
+          dialog: '¡Qué aire tan fresco hay entre los pinos! ¿Buscas monedas para tu iglú?',
+          choices: [
+            { label: '¡Sí, para mi iglú!', reply: '¡Aquí tienes 15 monedas extra para decorar!', reward: 15 }
           ]
         }
       ],
@@ -435,9 +401,17 @@
         {
           x: 690, y: 425, color: '#0ea5e9', hat: 'pirate', glasses: 'shades', name: 'Toby', facing: -1,
           chat: '¡Ahoy! Háblame aquí', timer: 300, phase: 0.6, blinkOffset: 55,
-          dialog: '¡Ahoy! Desde aquí se ve el faro y podemos pescar buenas monedas del mar.',
+          dialog: '¡Ahoy! Usa el botón 🎣 para pescar monedas del mar.',
           choices: [
-            { label: '¿Cómo pesco?', reply: '¡Usa el botón 🎣 en la barra inferior y saca monedas del agua!', reward: 10, gift: '🐚 Caracola marina' }
+            { label: '¡A pescar!', reply: '¡Toma 15 monedas y una estrella de mar!', reward: 15, gift: '⭐ Estrella de mar' }
+          ]
+        },
+        {
+          x: 240, y: 455, color: '#f43f5e', hat: 'party', glasses: 'star', name: 'Kai', facing: 1,
+          chat: '¡Qué buena playa!', timer: 290, phase: 2.0, blinkOffset: 18,
+          dialog: '¡Con gafas de estrella y sol todo se ve mejor!',
+          choices: [
+            { label: '¡Pura vibra!', reply: '¡Toma 10 monedas de playa!', reward: 10 }
           ]
         }
       ],
@@ -445,37 +419,40 @@
         {
           x: 480, y: 265, color: '#f43f5e', hat: 'party', glasses: 'shades', name: 'DJ Pingu', facing: 1,
           chat: '¡Sube el ritmo!', timer: 300, phase: 0, dancing: true, blinkOffset: 10,
-          dialog: '¡Bienvenido a la pista! Pulsa 💃 para bailar y 🎉 para lanzar confeti.',
+          dialog: '¡Bienvenido a la Disco! Baila con 💃 y lanza confeti con 🎉.',
           choices: [
-            { label: '¡Pon ambiente!', reply: '¡Confeti en camino y +15 monedas para la fiesta!', reward: 15, confetti: true }
+            { label: '¡Fiesta con confeti!', reply: '¡Confeti lanzado y +15 monedas!', reward: 15, confetti: true }
+          ]
+        },
+        {
+          x: 710, y: 430, color: '#a855f7', hat: 'headphones', glasses: 'star', name: 'Nova', facing: -1,
+          chat: '¡Qué beat!', timer: 310, phase: 1.4, dancing: true, blinkOffset: 28,
+          dialog: '¡Estos audífonos y la bola de espejos hacen que la pista brille!',
+          choices: [
+            { label: '¡A romper la pista!', reply: '¡Toma 15 monedas de baile!', reward: 15, confetti: true }
           ]
         }
       ],
       obs: [
         {
           x: 310, y: 430, color: '#8b5cf6', hat: 'wizard', glasses: 'nerd', name: 'Astro', facing: 1,
-          chat: '¡Mira el cielo!', timer: 300, phase: 0.8, blinkOffset: 22,
-          dialog: '¡Qué noche tan clara en el Observatorio! Aquí vemos constelaciones y estrellas fugaces.',
+          chat: '¡Mira las estrellas!', timer: 300, phase: 0.8, blinkOffset: 22,
+          dialog: '¡Aquí observamos las estrellas fugaces! Pide un deseo y gana monedas.',
           choices: [
-            { label: 'Pide un deseo ✨', reply: '¡Tu deseo se cumplió! Aquí tienes 20 monedas estelares.', reward: 20 }
+            { label: 'Pido un deseo ✨', reply: '¡Tu deseo se cumplió! +20 monedas estelares.', reward: 20 }
           ]
         }
-      ]
+      ],
+      igloo: []
     };
 
     const worldCoins = {
-      forest: [
-        { x: 180, y: 470, respawn: 0 }, { x: 420, y: 390, respawn: 0 },
-        { x: 640, y: 460, respawn: 0 }, { x: 800, y: 395, respawn: 0 }
-      ],
-      beach: [
-        { x: 190, y: 455, respawn: 0 }, { x: 380, y: 480, respawn: 0 },
-        { x: 560, y: 420, respawn: 0 }, { x: 820, y: 470, respawn: 0 }
-      ]
+      forest: [{ x: 180, y: 470, respawn: 0 }, { x: 420, y: 390, respawn: 0 }, { x: 640, y: 460, respawn: 0 }, { x: 800, y: 395, respawn: 0 }],
+      beach: [{ x: 190, y: 455, respawn: 0 }, { x: 380, y: 480, respawn: 0 }, { x: 560, y: 420, respawn: 0 }, { x: 820, y: 470, respawn: 0 }]
     };
 
     const snowballs = [], ripples = [], sparks = [], steam = [], chimneySmoke = [], confetti = [], floaters = [], shootingStars = [];
-    const snowflakes = Array.from({ length: 90 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1.2 + Math.random() * 2.6, s: 0.5 + Math.random() * 1.4, d: Math.random() * Math.PI * 2 }));
+    const snowflakes = Array.from({ length: 95 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1.2 + Math.random() * 2.6, s: 0.5 + Math.random() * 1.4, d: Math.random() * Math.PI * 2 }));
     const stars = Array.from({ length: 48 }, () => ({ x: Math.random() * W, y: Math.random() * 220, r: 0.8 + Math.random() * 2, p: Math.random() * Math.PI * 2 }));
 
     const CAFE_DOOR_PLAZA = { x: 642, y: 215, w: 112, h: 115 };
@@ -486,10 +463,12 @@
     const questLabel = document.getElementById('questLabel');
     const shopBtn = document.getElementById('shopBtn');
     const fishBtn = document.getElementById('fishBtn');
+    const iglooBtn = document.getElementById('iglooBtn');
     const snowBtn = document.getElementById('snowBtn');
     const shopPanel = document.getElementById('shopPanel');
     const wardrobePanel = document.getElementById('wardrobePanel');
     const staffPanel = document.getElementById('staffPanel');
+    const iglooPanel = document.getElementById('iglooPanel');
     const npcDialog = document.getElementById('npcDialog');
     const hintEl = document.getElementById('hint');
     const broadcastEl = document.getElementById('broadcast');
@@ -500,21 +479,22 @@
       el.textContent = bag.size ? Array.from(bag).join(' • ') : 'Vacía — compra en ☕ o habla con NPCs';
     }
     function updateQuestsUI() {
-      const done = [quests.talked, quests.bought, quests.danced, quests.explored.size >= 3].filter(Boolean).length;
-      questLabel.textContent = `⭐ Misiones: ${done}/4`;
+      const done = [quests.talked, quests.bought, quests.danced, quests.decorated, quests.explored.size >= 4].filter(Boolean).length;
+      questLabel.textContent = `⭐ Misiones: ${done}/5`;
       document.getElementById('questList').innerHTML = `
-        ${quests.talked ? '✅' : '⬜'} Hablar con un NPC (+10 🪙)<br>
-        ${quests.bought ? '✅' : '⬜'} Comprar algo en Cafetería (+15 🪙)<br>
-        ${quests.danced ? '✅' : '⬜'} Bailar en la pista (+10 🪙)<br>
-        ${quests.explored.size >= 3 ? '✅' : '⬜'} Visitar 3 escenarios (+15 🪙)
+        ${quests.talked ? '✅' : '⬜'} Hablar con un NPC<br>
+        ${quests.bought ? '✅' : '⬜'} Comprar en Cafetería<br>
+        ${quests.danced ? '✅' : '⬜'} Bailar en la pista<br>
+        ${quests.decorated ? '✅' : '⬜'} Colocar mueble en tu Iglú<br>
+        ${quests.explored.size >= 4 ? '✅' : '⬜'} Visitar 4 escenarios
       `;
     }
     function grantQuestBonus() {
-      const done = [quests.talked, quests.bought, quests.danced, quests.explored.size >= 3].filter(Boolean).length;
+      const done = [quests.talked, quests.bought, quests.danced, quests.decorated, quests.explored.size >= 4].filter(Boolean).length;
       if (done > (grantQuestBonus._prev || 0)) {
         grantQuestBonus._prev = done;
-        coins += 10; updateCoinsUI();
-        spawnFloater(player.x, player.y - 80, '⭐ +10 🪙 Misión!');
+        coins += 12; updateCoinsUI();
+        spawnFloater(player.x, player.y - 80, '⭐ +12 🪙 Misión!');
       }
       updateQuestsUI();
     }
@@ -546,34 +526,28 @@
     }
     function spawnFloater(x, y, text) { floaters.push({ x, y, text, a: 1, vy: -0.95 }); }
 
-    // NPC Dialogue handler
     function openNpcDialog(npc) {
       quests.talked = true; grantQuestBonus();
       player.facing = npc.x >= player.x ? 1 : -1;
       document.getElementById('npcName').textContent = `${npc.name} 💬`;
       document.getElementById('npcText').textContent = npc.dialog;
-      const choicesEl = document.getElementById('npcChoices');
-      choicesEl.innerHTML = '';
+      const choicesEl = document.getElementById('npcChoices'); choicesEl.innerHTML = '';
       npc.choices.forEach(ch => {
-        const btn = document.createElement('button');
-        btn.className = 'choice-btn';
-        btn.textContent = ch.label;
+        const btn = document.createElement('button'); btn.className = 'choice-btn'; btn.textContent = ch.label;
         btn.onclick = () => {
           document.getElementById('npcText').textContent = ch.reply;
           npc.chat = ch.reply.slice(0, 36); npc.timer = 240;
           if (ch.reward) { coins += ch.reward; updateCoinsUI(); spawnFloater(npc.x, npc.y - 75, `+${ch.reward} 🪙`); beep(840, 0.1); }
           if (ch.gift) { bag.add(ch.gift); updateBagUI(); showHint(`Obtuviste: ${ch.gift}`); }
           if (ch.confetti) spawnConfetti(npc.x, npc.y - 50, 30);
-          if (ch.openShop) { npcDialog.classList.remove('open'); shopPanel.classList.add('open'); }
+          if (ch.openShop) { npcDialog.classList.remove('open'); closeAllPanels(); shopPanel.classList.add('open'); }
         };
         choicesEl.appendChild(btn);
       });
-      npcDialog.classList.add('open');
-      beep(580, 0.07);
+      npcDialog.classList.add('open'); beep(580, 0.07);
     }
     document.getElementById('npcCloseBtn').onclick = () => npcDialog.classList.remove('open');
 
-    // Wardrobe UI
     document.getElementById('nameInput').oninput = e => { player.name = e.target.value.trim() || 'Tú'; };
     const swWrap = document.getElementById('colorSwatches');
     COLORS.forEach(c => {
@@ -594,96 +568,79 @@
     buildGrid('hatList', HATS, player.hat, it => { player.hat = it.id; spawnSparks(player.x, player.y - 52, '#bae6fd', 8); });
     buildGrid('puffleList', PUFFLES, puffle.id, it => { puffle.id = it.id; puffle.color = it.color; spawnSparks(puffle.x, puffle.y - 10, it.color || '#fff', 10); });
     buildGrid('glassesList', GLASSES, player.glasses, it => { player.glasses = it.id; });
+    buildGrid('furnitureList', FURNITURE_TYPES, selectedFurniture, it => { selectedFurniture = it.id; decorMode = true; document.getElementById('decorToggleBtn').textContent = '🔨 Colocar: ON'; });
 
-    // Cafe Shop
+    document.getElementById('decorToggleBtn').onclick = e => {
+      decorMode = !decorMode; e.target.textContent = `🔨 Colocar: ${decorMode ? 'ON' : 'OFF'}`;
+    };
+    document.getElementById('clearFurnitureBtn').onclick = () => {
+      placedFurniture.length = 0; showHint('Muebles retirados del iglú');
+    };
+
     const shopItemsWrap = document.getElementById('shopItems');
     SHOP_MENU.forEach(item => {
       const row = document.createElement('div'); row.className = 'shop-item';
       row.innerHTML = `<div><div class="info">${item.name}</div><div class="price">${item.price} 🪙</div></div><button class="buy-btn">Comprar</button>`;
       row.querySelector('.buy-btn').onclick = () => {
-        if (coins < item.price) { showHint('¡Faltan monedas! Busca en Bosque o Playa'); beep(220, 0.15, 'sawtooth'); return; }
+        if (coins < item.price) { showHint('¡Faltan monedas!'); beep(220, 0.15, 'sawtooth'); return; }
         coins -= item.price; updateCoinsUI();
         player.itemHeld = item.id; player.chat = item.msg; player.chatTimer = 210;
-        bag.add(item.name); updateBagUI();
-        quests.bought = true; grantQuestBonus();
+        bag.add(item.name); updateBagUI(); quests.bought = true; grantQuestBonus();
         spawnSparks(player.x + 18, player.y - 24, '#fde68a', 14); beep(780, 0.1);
         shopPanel.classList.remove('open');
       };
       shopItemsWrap.appendChild(row);
     });
 
-    // Staff controls
     document.getElementById('announceBtn').onclick = () => {
       const txt = document.getElementById('announceInput').value.trim() || '¡Bienvenidos a Mini Club Penguin!';
       triggerBroadcast(txt); document.getElementById('announceInput').value = '';
     };
-    document.getElementById('staffBadgeBtn').onclick = e => {
-      isStaff = !isStaff; e.target.textContent = `🛡️ Insignia: ${isStaff ? 'ON' : 'OFF'}`;
-      showHint(isStaff ? 'Insignia Staff activada' : 'Insignia Staff oculta');
-    };
-    document.getElementById('staffTurboBtn').onclick = e => {
-      turboMode = !turboMode; e.target.textContent = `⚡ Turbo: ${turboMode ? 'ON' : 'OFF'}`;
-      showHint(turboMode ? '¡Velocidad Turbo activada!' : 'Velocidad normal');
-    };
+    document.getElementById('staffBadgeBtn').onclick = e => { isStaff = !isStaff; e.target.textContent = `🛡️ Insignia: ${isStaff ? 'ON' : 'OFF'}`; };
+    document.getElementById('staffTurboBtn').onclick = e => { turboMode = !turboMode; e.target.textContent = `⚡ Turbo: ${turboMode ? 'ON' : 'OFF'}`; };
     document.getElementById('staffCoinRainBtn').onclick = () => {
-      for (let i = 0; i < 6; i++) {
-        const cx = 140 + Math.random() * 680, cy = 350 + Math.random() * 170;
-        spawnFloater(cx, cy, '🪙'); spawnSparks(cx, cy, '#fbbf24', 8);
-      }
+      for (let i = 0; i < 6; i++) { const cx = 140 + Math.random() * 680, cy = 350 + Math.random() * 170; spawnFloater(cx, cy, '🪙'); spawnSparks(cx, cy, '#fbbf24', 8); }
       coins += 25; updateCoinsUI(); triggerBroadcast('¡Lluvia de monedas en la sala! (+25 🪙)');
     };
-    document.getElementById('staffPartyBtn').onclick = () => {
-      player.dancing = true; spawnConfetti(480, 220, 55); triggerBroadcast('¡Modo Fiesta activado por el Staff! 🎉');
-    };
-    document.getElementById('staffBonusBtn').onclick = () => {
-      coins += 50; updateCoinsUI(); spawnFloater(player.x, player.y - 75, '+50 🪙'); beep(920, 0.12);
-    };
-    document.getElementById('staffCenterBtn').onclick = () => {
-      player.tx = 480; player.ty = 435; ripples.push({ x: 480, y: 435, r: 6, a: 0.9 });
-    };
+    document.getElementById('staffPartyBtn').onclick = () => { player.dancing = true; spawnConfetti(480, 220, 55); triggerBroadcast('¡Modo Fiesta activado por el Staff! 🎉'); };
+    document.getElementById('staffBonusBtn').onclick = () => { coins += 50; updateCoinsUI(); spawnFloater(player.x, player.y - 75, '+50 🪙'); beep(920, 0.12); };
+    document.getElementById('staffCenterBtn').onclick = () => { player.tx = 480; player.ty = 435; ripples.push({ x: 480, y: 435, r: 6, a: 0.9 }); };
 
     function closeAllPanels() {
-      wardrobePanel.classList.remove('open');
-      shopPanel.classList.remove('open');
-      staffPanel.classList.remove('open');
+      wardrobePanel.classList.remove('open'); shopPanel.classList.remove('open');
+      staffPanel.classList.remove('open'); iglooPanel.classList.remove('open');
     }
-
     function goToRoom(target) {
       if (transitioning || room === target) return;
-      transitioning = true; nextRoom = target;
-      snowMode = false; snowBtn.classList.remove('active');
-      npcDialog.classList.remove('open'); closeAllPanels();
-      beep(420, 0.08, 'sine');
+      transitioning = true; nextRoom = target; snowMode = false; snowBtn.classList.remove('active');
+      npcDialog.classList.remove('open'); closeAllPanels(); beep(420, 0.08, 'sine');
     }
-
     function applyRoomChange() {
       room = nextRoom; snowballs.length = 0; ripples.length = 0;
       quests.explored.add(room); grantQuestBonus();
       document.querySelectorAll('[data-room]').forEach(btn => btn.classList.toggle('active', btn.dataset.room === room));
       shopBtn.style.display = room === 'cafe' ? 'inline-block' : 'none';
       fishBtn.style.display = room === 'beach' ? 'inline-block' : 'none';
-      snowBtn.style.display = (room === 'cafe' || room === 'disco' || room === 'obs') ? 'none' : 'inline-block';
+      iglooBtn.style.display = room === 'igloo' ? 'inline-block' : 'none';
+      snowBtn.style.display = (room === 'cafe' || room === 'disco' || room === 'obs' || room === 'igloo') ? 'none' : 'inline-block';
 
       const titles = {
-        cafe: '☕ Cafetería Acogedora',
-        forest: '🌲 Bosque Nevado',
-        beach: '🏖️ Playa Helada',
-        disco: '🪩 Disco Club',
-        obs: '🔮 Observatorio Estelar',
-        plaza: '❄️ Plaza Aurora'
+        cafe: '☕ Cafetería Acogedora', forest: '🌲 Bosque Nevado', beach: '🏖️ Playa Helada',
+        disco: '🪩 Disco Club', obs: '🔮 Observatorio Estelar', igloo: '🏠 Mi Iglú', plaza: '❄️ Plaza Aurora'
       };
       roomLabel.textContent = titles[room];
       player.x = 480; player.y = 445; player.tx = 480; player.ty = 445;
       puffle.x = player.x - 36; puffle.y = player.y + 8;
-      showHint('Haz clic en un NPC para hablar');
+      showHint(room === 'igloo' ? '¡Haz clic en el suelo para colocar muebles!' : 'Haz clic en un NPC para hablar');
     }
 
     document.querySelectorAll('[data-room]').forEach(btn => btn.onclick = () => goToRoom(btn.dataset.room));
     document.getElementById('timeToggleBtn').onclick = e => { isNight = !isNight; e.target.textContent = isNight ? '🌙' : '☀️'; };
     document.getElementById('soundToggleBtn').onclick = e => { soundOn = !soundOn; e.target.textContent = soundOn ? '🔊' : '🔇'; };
-    document.getElementById('wardrobeBtn').onclick = () => { const open = !wardrobePanel.classList.contains('open'); closeAllPanels(); if (open) wardrobePanel.classList.add('open'); };
-    shopBtn.onclick = () => { const open = !shopPanel.classList.contains('open'); closeAllPanels(); if (open) shopPanel.classList.add('open'); };
-    document.getElementById('staffBtn').onclick = () => { const open = !staffPanel.classList.contains('open'); closeAllPanels(); if (open) staffPanel.classList.add('open'); };
+    document.getElementById('wardrobeBtn').onclick = () => { const o = !wardrobePanel.classList.contains('open'); closeAllPanels(); if (o) wardrobePanel.classList.add('open'); };
+    shopBtn.onclick = () => { const o = !shopPanel.classList.contains('open'); closeAllPanels(); if (o) shopPanel.classList.add('open'); };
+    document.getElementById('staffBtn').onclick = () => { const o = !staffPanel.classList.contains('open'); closeAllPanels(); if (o) staffPanel.classList.add('open'); };
+    iglooBtn.onclick = () => { const o = !iglooPanel.classList.contains('open'); closeAllPanels(); if (o) iglooPanel.classList.add('open'); };
 
     document.getElementById('danceBtn').onclick = () => {
       player.dancing = !player.dancing; player.sitting = false; player.sleeping = false;
@@ -713,17 +670,19 @@
       const x = (e.clientX - rect.left) * (W / rect.width);
       const y = (e.clientY - rect.top) * (H / rect.height);
 
-      // Check if clicked an NPC first
-      const currentNpcs = npcsByRoom[room] || [];
-      for (const npc of currentNpcs) {
-        if (Math.hypot(x - npc.x, y - (npc.y - 28)) < 38) {
-          openNpcDialog(npc);
-          return;
-        }
+      for (const npc of (npcsByRoom[room] || [])) {
+        if (Math.hypot(x - npc.x, y - (npc.y - 28)) < 38) { openNpcDialog(npc); return; }
       }
       npcDialog.classList.remove('open');
 
-      if (room !== 'cafe' && room !== 'disco' && room !== 'obs' && snowMode) {
+      if (room === 'igloo' && decorMode && y > 325 && y < H - 75) {
+        placedFurniture.push({ id: selectedFurniture, x, y });
+        quests.decorated = true; grantQuestBonus();
+        spawnSparks(x, y - 10, '#bae6fd', 10); beep(680, 0.07);
+        return;
+      }
+
+      if (room !== 'cafe' && room !== 'disco' && room !== 'obs' && room !== 'igloo' && snowMode) {
         snowballs.push({ sx: player.x, sy: player.y - 26, tx: x, ty: y, t: 0, dur: 0.42 + Math.hypot(x - player.x, y - player.y) / 1100 });
         player.facing = x >= player.x ? 1 : -1; beep(360, 0.06, 'sine'); return;
       }
@@ -815,7 +774,7 @@
       ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.moveTo(770, 286); ctx.quadraticCurveTo(788, 238 - fh * 0.5, 806, 286); ctx.closePath(); ctx.fill();
       rr(335, 92, 290, 112, 10, '#1f2937', '#d97706', 3.5);
       ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 15px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('☕ MENÚ (PULSA 🛒)', 480, 122);
-      ctx.font = '12px Segoe UI'; ctx.fillStyle = '#e5e7eb'; ctx.fillText('Café • Chocolate • Batido • Pastel • Pizza', 480, 155);
+      ctx.font = '12px Segoe UI'; ctx.fillStyle = '#e5e7eb'; ctx.fillText('Café • Chocolate • Batido • Pastel • Pizza • Dona', 480, 155);
       ctx.fillStyle = '#a87446'; ctx.fillRect(0, 290, W, H - 290);
       ctx.fillStyle = '#991b1b'; ctx.beginPath(); ctx.ellipse(480, 428, 200, 62, 0, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3.5; ctx.stroke();
@@ -896,15 +855,47 @@
         ctx.strokeStyle = `rgba(254,240,138,${s.a})`; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - 28, s.y - 10); ctx.stroke();
       });
-      // Dome floor
       ctx.fillStyle = '#1e1b4b'; ctx.beginPath(); ctx.ellipse(480, 450, 390, 105, 0, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#818cf8'; ctx.lineWidth = 3; ctx.stroke();
-      // Telescope
       ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 6;
       ctx.beginPath(); ctx.moveTo(560, 280); ctx.lineTo(560, 210); ctx.moveTo(535, 280); ctx.lineTo(585, 280); ctx.stroke();
-      ctx.save(); ctx.translate(560, 205); ctx.rotate(-0.55);
-      rr(-12, -55, 24, 75, 5, '#e2e8f0', '#475569', 2);
-      ctx.restore();
+      ctx.save(); ctx.translate(560, 205); ctx.rotate(-0.55); rr(-12, -55, 24, 75, 5, '#e2e8f0', '#475569', 2); ctx.restore();
+    }
+
+    function drawIglooRoom() {
+      const wall = ctx.createLinearGradient(0, 0, 0, 310);
+      wall.addColorStop(0, '#1e3a5f'); wall.addColorStop(1, '#3b6998');
+      ctx.fillStyle = wall; ctx.fillRect(0, 0, W, 310);
+      // Igloo dome arch
+      ctx.fillStyle = '#e0f2fe';
+      ctx.beginPath(); ctx.arc(480, 300, 360, Math.PI, 0); ctx.fill();
+      ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 4; ctx.stroke();
+      // Snowy floor
+      const floor = ctx.createLinearGradient(0, 295, 0, H);
+      floor.addColorStop(0, '#f0f9ff'); floor.addColorStop(1, '#bae6fd');
+      ctx.fillStyle = floor; ctx.fillRect(0, 295, W, H - 295);
+
+      // Placed furniture
+      placedFurniture.forEach(f => {
+        ctx.save(); ctx.translate(f.x, f.y);
+        if (f.id === 'rug') {
+          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.ellipse(0, 0, 72, 24, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.5; ctx.stroke();
+        } else if (f.id === 'sofa') {
+          rr(-38, -22, 76, 26, 8, '#ec4899', '#831843', 2);
+          rr(-44, -28, 12, 32, 5, '#db2777', '#831843', 2);
+          rr(32, -28, 12, 32, 5, '#db2777', '#831843', 2);
+        } else if (f.id === 'lamp') {
+          ctx.fillStyle = '#475569'; ctx.fillRect(-3, -46, 6, 46);
+          ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(0, -52, 13, 0, Math.PI * 2); ctx.fill();
+        } else if (f.id === 'tree') {
+          drawTree(0, 0, 0.85, '#15803d');
+        } else if (f.id === 'table') {
+          ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.ellipse(0, -14, 34, 12, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#f472b6'; ctx.beginPath(); ctx.arc(-10, -20, 6, Math.PI, 0); ctx.arc(10, -20, 6, Math.PI, 0); ctx.fill();
+        }
+        ctx.restore();
+      });
     }
 
     function drawCoins() {
@@ -938,6 +929,8 @@
       else if (hat === 'party') { ctx.fillStyle = '#ec4899'; ctx.beginPath(); ctx.moveTo(-13, -47 + yOff); ctx.lineTo(0, -76 + yOff); ctx.lineTo(13, -47 + yOff); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(0, -78 + yOff, 4, 0, Math.PI * 2); ctx.fill(); }
       else if (hat === 'wizard') { ctx.fillStyle = '#4c1d95'; ctx.beginPath(); ctx.moveTo(-20, -46 + yOff); ctx.lineTo(0, -82 + yOff); ctx.lineTo(20, -46 + yOff); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(0, -60 + yOff, 3, 0, Math.PI * 2); ctx.fill(); }
       else if (hat === 'pirate') { ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(0, -46 + yOff, 19, Math.PI, 0); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = 'bold 10px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('☠', 0, -52 + yOff); }
+      else if (hat === 'cat') { ctx.fillStyle = '#f472b6'; ctx.beginPath(); ctx.moveTo(-14, -48 + yOff); ctx.lineTo(-10, -66 + yOff); ctx.lineTo(-2, -52 + yOff); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(14, -48 + yOff); ctx.lineTo(10, -66 + yOff); ctx.lineTo(2, -52 + yOff); ctx.closePath(); ctx.fill(); }
+      else if (hat === 'headphones') { ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, -40 + yOff, 18, Math.PI, 0); ctx.stroke(); ctx.fillStyle = '#0284c7'; ctx.fillRect(-21, -44 + yOff, 7, 13); ctx.fillRect(14, -44 + yOff, 7, 13); }
     }
 
     function drawPenguin(p, showStaffBadge = false) {
@@ -963,9 +956,11 @@
         ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(-4 + p.facing * 3, -41 + bob, 2.2, 0, Math.PI * 2); ctx.arc(6 + p.facing * 3, -41 + bob, 2.2, 0, Math.PI * 2); ctx.fill();
       }
       if (p.glasses === 'shades') {
-        ctx.fillStyle = '#0f172a'; ctx.fillRect(-12 + p.facing * 2, -45 + bob, 10, 7); ctx.fillRect(2 + p.facing * 2, -45 + bob, 10, 7); ctx.fillRect(-2 + p.facing * 2, -43 + bob, 4, 2);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(-12 + p.facing * 2, -45 + bob, 10, 7); ctx.fillRect(2 + p.facing * 2, -45 + bob, 10, 7); ctx.fillRect(-2 + p.facing * 2, -43 + yOff, 4, 2);
       } else if (p.glasses === 'nerd') {
         ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.strokeRect(-11 + p.facing * 2, -45 + bob, 9, 7); ctx.strokeRect(2 + p.facing * 2, -45 + bob, 9, 7);
+      } else if (p.glasses === 'star') {
+        ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(-6 + p.facing * 2, -41 + bob, 5, 0, Math.PI * 2); ctx.arc(6 + p.facing * 2, -41 + bob, 5, 0, Math.PI * 2); ctx.fill();
       }
 
       ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(-5 + p.facing * 3, -35 + bob); ctx.lineTo(5 + p.facing * 3, -35 + bob); ctx.lineTo(p.facing * 4, -29 + bob); ctx.closePath(); ctx.fill();
@@ -977,9 +972,8 @@
       if (p.itemHeld === 'coffee' || p.itemHeld === 'cocoa' || p.itemHeld === 'berry') {
         ctx.fillStyle = '#fff'; ctx.fillRect(16, -26 + bob, 11, 12);
         ctx.fillStyle = p.itemHeld === 'berry' ? '#9333ea' : '#78350f'; ctx.fillRect(17, -25 + bob, 9, 3);
-      } else if (p.itemHeld === 'cupcake') {
-        ctx.fillStyle = '#d97706'; ctx.fillRect(16, -22 + bob, 12, 8);
-        ctx.fillStyle = '#f472b6'; ctx.beginPath(); ctx.arc(22, -23 + bob, 7, Math.PI, 0); ctx.fill();
+      } else if (p.itemHeld === 'cupcake' || p.itemHeld === 'donut') {
+        ctx.fillStyle = p.itemHeld === 'donut' ? '#f472b6' : '#d97706'; ctx.beginPath(); ctx.arc(22, -20 + bob, 7, 0, Math.PI * 2); ctx.fill();
       } else if (p.itemHeld === 'pizza') {
         ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.moveTo(15, -24 + bob); ctx.lineTo(30, -20 + bob); ctx.lineTo(15, -14 + bob); ctx.closePath(); ctx.fill();
       }
@@ -1008,8 +1002,7 @@
 
       const dx = player.tx - player.x, dy = player.ty - player.y, dist = Math.hypot(dx, dy);
       if (dist > 3) {
-        const sp = turboMode ? 6.8 : 3.5;
-        player.x += (dx / dist) * sp; player.y += (dy / dist) * sp;
+        const sp = turboMode ? 6.8 : 3.5; player.x += (dx / dist) * sp; player.y += (dy / dist) * sp;
         player.facing = dx >= 0 ? 1 : -1; player.walkPhase += turboMode ? 0.45 : 0.27;
       } else player.walkPhase = 0;
 
@@ -1048,7 +1041,8 @@
       else if (room === 'forest') drawForest();
       else if (room === 'beach') drawBeach();
       else if (room === 'disco') drawDisco();
-      else drawObservatory();
+      else if (room === 'obs') drawObservatory();
+      else drawIglooRoom();
 
       drawCoins();
       ripples.forEach(r => { ctx.strokeStyle = `rgba(56,189,248,${r.a})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(r.x, r.y, r.r, r.r * 0.4, 0, 0, Math.PI * 2); ctx.stroke(); });
