@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Club Penguin - Plaza & Cafetería</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background: #0d1b2a;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+      user-select: none;
+    }
+    #game-wrap {
+      position: relative;
+      width: min(96vw, 960px);
+      aspect-ratio: 16 / 10;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55), 0 0 0 3px rgba(255,255,255,0.12);
+      background: #1b263b;
+    }
+    canvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+
+    /* Top HUD */
+    .top-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .room-badge {
+      pointer-events: auto;
+      background: rgba(15, 28, 46, 0.78);
+      backdrop-filter: blur(8px);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .top-actions { display: flex; gap: 8px; pointer-events: auto; }
+    .pill-btn {
+      background: rgba(15, 28, 46, 0.8);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform .12s, background .15s;
+    }
+    .pill-btn:hover { background: rgba(34, 61, 97, 0.92); transform: translateY(-1px); }
+
+    /* Bottom Controls */
+    .dock {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(12, 23, 39, 0.82);
+      backdrop-filter: blur(10px);
+      padding: 8px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.16);
+      width: min(94%, 760px);
+    }
+    .dock input {
+      flex: 1;
+      min-width: 120px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      outline: none;
+      font-size: 13px;
+    }
+    .dock input::placeholder { color: rgba(255,255,255,0.55); }
+    .icon-btn {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.24); transform: translateY(-1px); }
+    .icon-btn.active { background: #38bdf8; color: #062133; border-color: #7dd3fc; font-weight: 700; }
+
+    /* Wardrobe modal */
+    .panel {
+      position: absolute;
+      top: 58px;
+      right: 12px;
+      width: 245px;
+      background: rgba(12, 23, 39, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px;
+      padding: 12px;
+      display: none;
+      z-index: 10;
+    }
+    .panel.open { display: block; }
+    .panel h3 { font-size: 13px; margin-bottom: 8px; opacity: 0.9; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .swatch {
+      width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
+      border: 2px solid rgba(255,255,255,0.35); transition: transform .1s;
+    }
+    .swatch:hover { transform: scale(1.12); }
+    .hats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .hat-btn {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .hat-btn.active { background: #fbbf24; color: #1f1600; font-weight: 700; }
+
+    /* Hint toast */
+    #hint {
+      position: absolute;
+      top: 54px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 28, 46, 0.85);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .25s;
+    }
+    #hint.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="game" width="960" height="600"></canvas>
+
+    <div class="top-bar">
+      <div class="room-badge" id="roomLabel">❄️ Plaza Nevada</div>
+      <div class="top-actions">
+        <button class="pill-btn" id="switchRoomBtn">☕ Ir a Cafetería</button>
+        <button class="pill-btn" id="wardrobeBtn">👕 Pingüino</button>
+      </div>
+    </div>
+
+    <div id="hint">Haz clic en el suelo para caminar</div>
+
+    <div class="panel" id="wardrobePanel">
+      <h3>Color del pingüino</h3>
+      <div class="swatches" id="colorSwatches"></div>
+      <h3>Accesorio / Sombrero</h3>
+      <div class="hats" id="hatList"></div>
+    </div>
+
+    <div class="dock">
+      <input id="chatInput" type="text" maxlength="60" placeholder="Escribe algo para decir en el chat..." />
+      <button class="icon-btn" id="sendBtn" title="Enviar">💬</button>
+      <button class="icon-btn" id="snowBtn" title="Tirar bola de nieve (en la Plaza)">❄️</button>
+      <button class="icon-btn" id="danceBtn" title="Bailar">💃</button>
+      <button class="icon-btn" id="emoteBtn" title="Saludar">👋</button>
+      <button class="icon-btn" id="coffeeBtn" title="Tomar café" style="display:none;">☕</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+
+    const COLORS = ['#0ea5e9', '#1d4ed8', '#ef4444', '#10b981', '#8b5cf6', '#f59e0b', '#ec4899', '#1f2937'];
+    const HATS = [
+      { id: 'none', label: 'Ninguno' },
+      { id: 'beanie', label: 'Gorro' },
+      { id: 'tophat', label: 'Copa' },
+      { id: 'crown', label: 'Corona' },
+      { id: 'cap', label: 'Gorra' },
+      { id: 'chef', label: 'Chef' }
+    ];
+
+    let room = 'plaza'; // 'plaza' | 'cafe'
+    let snowMode = false;
+    let time = 0;
+    let transitionAlpha = 0;
+    let transitioning = false;
+    let nextRoom = null;
+
+    const player = {
+      x: 480, y: 430, tx: 480, ty: 430,
+      color: COLORS[0],
+      hat: 'beanie',
+      name: 'Tú',
+      facing: 1,
+      dancing: false,
+      waving: 0,
+      hasCoffee: false,
+      chat: '',
+      chatTimer: 0,
+      walkPhase: 0
+    };
+
+    const plazaNPCs = [
+      { x: 240, y: 410, color: '#ef4444', hat: 'cap', name: 'Pingu', facing: 1, chat: '¡Qué frío tan sabroso!', timer: 220, phase: 0 },
+      { x: 740, y: 425, color: '#8b5cf6', hat: 'crown', name: 'Lulu', facing: -1, chat: '¿Vamos por un café?', timer: 340, phase: 1.5 }
+    ];
+    const cafeNPCs = [
+      { x: 480, y: 270, color: '#10b981', hat: 'chef', name: 'Barista', facing: 1, chat: '¡Bienvenido! Haz clic en ☕', timer: 260, phase: 0.7 },
+      { x: 250, y: 445, color: '#ec4899', hat: 'beanie', name: 'Mika', facing: 1, chat: 'El chocolate caliente está top', timer: 380, phase: 2.1 }
+    ];
+
+    const snowballs = [];
+    const snowflakes = Array.from({ length: 70 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 1.2 + Math.random() * 2.5,
+      s: 0.5 + Math.random() * 1.4,
+      d: Math.random() * Math.PI * 2
+    }));
+    const steamParticles = [];
+
+    // Door hitboxes
+    const CAFE_DOOR_PLAZA = { x: 640, y: 210, w: 120, h: 120 };
+    const EXIT_DOOR_CAFE = { x: 420, y: 495, w: 120, h: 75 };
+
+    // Build Wardrobe UI
+    const swWrap = document.getElementById('colorSwatches');
+    COLORS.forEach(c => {
+      const b = document.createElement('div');
+      b.className = 'swatch';
+      b.style.background = c;
+      b.onclick = () => player.color = c;
+      swWrap.appendChild(b);
+    });
+    const hatWrap = document.getElementById('hatList');
+    HATS.forEach(h => {
+      const b = document.createElement('button');
+      b.className = 'hat-btn' + (player.hat === h.id ? ' active' : '');
+      b.textContent = h.label;
+      b.onclick = () => {
+        player.hat = h.id;
+        document.querySelectorAll('.hat-btn').forEach(el => el.classList.remove('active'));
+        b.classList.add('active');
+      };
+      hatWrap.appendChild(b);
+    });
+
+    const roomLabel = document.getElementById('roomLabel');
+    const switchRoomBtn = document.getElementById('switchRoomBtn');
+    const coffeeBtn = document.getElementById('coffeeBtn');
+    const snowBtn = document.getElementById('snowBtn');
+    const hintEl = document.getElementById('hint');
+
+    function showHint(text) {
+      hintEl.textContent = text;
+      hintEl.classList.add('show');
+      clearTimeout(showHint._t);
+      showHint._t = setTimeout(() => hintEl.classList.remove('show'), 2200);
+    }
+
+    function goToRoom(target) {
+      if (transitioning || room === target) return;
+      transitioning = true;
+      nextRoom = target;
+      snowMode = false;
+      snowBtn.classList.remove('active');
+    }
+
+    function applyRoomChange() {
+      room = nextRoom;
+      snowballs.length = 0;
+      if (room === 'cafe') {
+        player.x = 480; player.y = 465; player.tx = 480; player.ty = 465;
+        roomLabel.textContent = '☕ Cafetería del Pueblo';
+        switchRoomBtn.textContent = '❄️ Salir a la Plaza';
+        coffeeBtn.style.display = 'inline-block';
+        snowBtn.style.display = 'none';
+        showHint('¡Bienvenido a la cafetería! Pulsa ☕ para servirte algo');
+      } else {
+        player.x = 695; player.y = 370; player.tx = 695; player.ty = 370;
+        roomLabel.textContent = '❄️ Plaza Nevada';
+        switchRoomBtn.textContent = '☕ Ir a Cafetería';
+        coffeeBtn.style.display = 'none';
+        snowBtn.style.display = 'inline-block';
+        showHint('Haz clic en la puerta de la Cafetería para entrar');
+      }
+    }
+
+    switchRoomBtn.onclick = () => goToRoom(room === 'plaza' ? 'cafe' : 'plaza');
+    document.getElementById('wardrobeBtn').onclick = () => document.getElementById('wardrobePanel').classList.toggle('open');
+    document.getElementById('danceBtn').onclick = () => { player.dancing = !player.dancing; if (player.dancing) player.waving = 0; };
+    document.getElementById('emoteBtn').onclick = () => { player.waving = 90; player.dancing = false; };
+    snowBtn.onclick = () => {
+      snowMode = !snowMode;
+      snowBtn.classList.toggle('active', snowMode);
+      showHint(snowMode ? 'Modo nieve: haz clic donde quieras lanzar' : 'Modo caminar activado');
+    };
+    coffeeBtn.onclick = () => {
+      player.hasCoffee = true;
+      player.chat = '¡Mmm, qué buen café! ☕';
+      player.chatTimer = 180;
+    };
+
+    function sendChat() {
+      const input = document.getElementById('chatInput');
+      const txt = input.value.trim();
+      if (!txt) return;
+      player.chat = txt;
+      player.chatTimer = 240;
+      input.value = '';
+    }
+    document.getElementById('sendBtn').onclick = sendChat;
+    document.getElementById('chatInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendChat(); });
+
+    canvas.addEventListener('click', e => {
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (W / rect.width);
+      const y = (e.clientY - rect.top) * (H / rect.height);
+
+      if (room === 'plaza' && snowMode) {
+        snowballs.push({
+          sx: player.x, sy: player.y - 25,
+          tx: x, ty: y,
+          t: 0, dur: 0.45 + Math.hypot(x - player.x, y - player.y) / 1100
+        });
+        player.facing = x >= player.x ? 1 : -1;
+        return;
+      }
+
+      if (room === 'plaza') {
+        if (x >= CAFE_DOOR_PLAZA.x && x <= CAFE_DOOR_PLAZA.x + CAFE_DOOR_PLAZA.w &&
+            y >= CAFE_DOOR_PLAZA.y && y <= CAFE_DOOR_PLAZA.y + CAFE_DOOR_PLAZA.h) {
+          goToRoom('cafe');
+          return;
+        }
+        player.tx = Math.max(45, Math.min(W - 45, x));
+        player.ty = Math.max(305, Math.min(H - 65, y));
+      } else {
+        if (x >= EXIT_DOOR_CAFE.x && x <= EXIT_DOOR_CAFE.x + EXIT_DOOR_CAFE.w &&
+            y >= EXIT_DOOR_CAFE.y && y <= EXIT_DOOR_CAFE.y + EXIT_DOOR_CAFE.h) {
+          goToRoom('plaza');
+          return;
+        }
+        player.tx = Math.max(60, Math.min(W - 60, x));
+        player.ty = Math.max(320, Math.min(H - 70, y));
+      }
+      player.dancing = false;
+    });
+
+    // Drawing Helpers
+    function drawRoundedRect(x, y, w, h, r, fill, stroke) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+    }
+
+    function drawTree(x, y, s = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(s, s);
+      ctx.fillStyle = 'rgba(0,0,0,0.16)';
+      ctx.beginPath(); ctx.ellipse(0, 8, 34, 10, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#5b3a29';
+      ctx.fillRect(-8, -14, 16, 22);
+      const layers = [[-12, 42, 34], [-34, 34, 30], [-54, 25, 26]];
+      layers.forEach(([ly, lw, lh]) => {
+        ctx.fillStyle = '#1b5e4a';
+        ctx.beginPath(); ctx.moveTo(0, ly - lh); ctx.lineTo(-lw, ly); ctx.lineTo(lw, ly); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#e8f5ff';
+        ctx.beginPath(); ctx.moveTo(0, ly - lh); ctx.lineTo(-lw * 0.45, ly - lh * 0.48); ctx.quadraticCurveTo(0, ly - lh * 0.35, lw * 0.45, ly - lh * 0.48); ctx.closePath(); ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    function drawLamp(x, y) {
+      const grad = ctx.createRadialGradient(x, y - 82, 4, x, y - 82, 65);
+      grad.addColorStop(0, 'rgba(255, 230, 140, 0.55)');
+      grad.addColorStop(1, 'rgba(255, 230, 140, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(x, y - 82, 65, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(x - 4, y - 80, 8, 82);
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath(); ctx.arc(x, y - 84, 9, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function drawPlaza() {
+      // Sunset-winter sky
+      const sky = ctx.createLinearGradient(0, 0, 0, 290);
+      sky.addColorStop(0, '#1e3a5f');
+      sky.addColorStop(0.55, '#4b79a1');
+      sky.addColorStop(1, '#c8e0f4');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, 300);
+
+      // Moon & subtle stars
+      ctx.fillStyle = '#fff9db';
+      ctx.beginPath(); ctx.arc(140, 75, 28, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      [[60,40],[230,55],[360,30],[520,50],[830,45],[900,90]].forEach(([sx,sy]) => {
+        ctx.beginPath(); ctx.arc(sx, sy, 2, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Distant mountains
+      ctx.fillStyle = '#8db4d6';
+      ctx.beginPath(); ctx.moveTo(0, 280); ctx.lineTo(150, 150); ctx.lineTo(310, 260); ctx.lineTo(480, 130); ctx.lineTo(680, 265); ctx.lineTo(860, 165); ctx.lineTo(W, 250); ctx.lineTo(W, 300); ctx.lineTo(0, 300); ctx.closePath(); ctx.fill();
+
+      // Snowy ground
+      const ground = ctx.createLinearGradient(0, 260, 0, H);
+      ground.addColorStop(0, '#e6f4ff');
+      ground.addColorStop(1, '#bfdcf5');
+      ctx.fillStyle = ground;
+      ctx.fillRect(0, 260, W, H - 260);
+
+      // Cobblestone path
+      ctx.fillStyle = '#cbd5e1';
+      ctx.beginPath();
+      ctx.ellipse(480, 445, 360, 95, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#dbeafe';
+      ctx.beginPath();
+      ctx.ellipse(480, 445, 342, 84, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Café building exterior
+      const cx = 540, cy = 115;
+      drawRoundedRect(cx, cy + 45, 300, 175, 10, '#8d5b3e', '#4b2e1e');
+      // Snow roof
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(cx - 20, cy + 52);
+      ctx.quadraticCurveTo(cx + 150, cy - 25, cx + 320, cy + 52);
+      ctx.lineTo(cx + 310, cy + 66);
+      ctx.quadraticCurveTo(cx + 150, cy + 40, cx - 10, cy + 66);
+      ctx.closePath();
+      ctx.fill();
+      // Striped awning
+      for (let i = 0; i < 10; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#dc2626' : '#fff7ed';
+        ctx.fillRect(cx + 10 + i * 28, cy + 78, 28, 28);
+      }
+      // Warm glowing windows
+      drawRoundedRect(cx + 22, cy + 125, 65, 65, 8, '#fde68a', '#4b2e1e');
+      drawRoundedRect(cx + 215, cy + 125, 65, 65, 8, '#fde68a', '#4b2e1e');
+      // Door
+      drawRoundedRect(CAFE_DOOR_PLAZA.x + 15, CAFE_DOOR_PLAZA.y + 15, 76, 105, 10, '#451a03', '#fef3c7');
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath(); ctx.arc(CAFE_DOOR_PLAZA.x + 78, CAFE_DOOR_PLAZA.y + 72, 5, 0, Math.PI * 2); ctx.fill();
+      // Café sign
+      drawRoundedRect(cx + 75, cy + 28, 150, 36, 8, '#3b1f14', '#fbbf24');
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = 'bold 16px Segoe UI';
+      ctx.textAlign = 'center';
+      ctx.fillText('☕ CAFETERÍA', cx + 150, cy + 52);
+
+      // Door hover sign
+      ctx.fillStyle = 'rgba(15,23,42,0.75)';
+      drawRoundedRect(CAFE_DOOR_PLAZA.x + 13, CAFE_DOOR_PLAZA.y - 16, 80, 22, 6, 'rgba(15,23,42,0.82)');
+      ctx.fillStyle = '#fde68a';
+      ctx.font = 'bold 11px Segoe UI';
+      ctx.fillText('ENTRAR →', CAFE_DOOR_PLAZA.x + 53, CAFE_DOOR_PLAZA.y - 1);
+
+      // Trees & lamps
+      drawTree(110, 310, 1.05);
+      drawTree(220, 295, 0.85);
+      drawTree(880, 330, 1.0);
+      drawLamp(360, 315);
+      drawLamp(515, 315);
+    }
+
+    function drawCafe() {
+      // Warm interior walls
+      const wall = ctx.createLinearGradient(0, 0, 0, 300);
+      wall.addColorStop(0, '#5c3a21');
+      wall.addColorStop(1, '#8c5a32');
+      ctx.fillStyle = wall;
+      ctx.fillRect(0, 0, W, 300);
+
+      // Cozy string lights
+      ctx.strokeStyle = '#3b2414';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, 55); ctx.quadraticCurveTo(W/2, 95, W, 55); ctx.stroke();
+      for (let i = 1; i <= 11; i++) {
+        const lx = i * (W / 12);
+        const ly = 55 + Math.sin((i / 12) * Math.PI) * 20;
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.35)';
+        ctx.beginPath(); ctx.arc(lx, ly, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath(); ctx.arc(lx, ly, 5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Window showing snow outside
+      drawRoundedRect(75, 95, 220, 125, 10, '#bae6fd', '#3b2414');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(77, 185, 216, 33);
+      ctx.strokeStyle = '#3b2414'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(185, 95); ctx.lineTo(185, 220); ctx.moveTo(75, 158); ctx.lineTo(295, 158); ctx.stroke();
+
+      // Chalkboard menu
+      drawRoundedRect(645, 95, 230, 120, 8, '#1f2937', '#d97706');
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = 'bold 15px Segoe UI';
+      ctx.textAlign = 'left';
+      ctx.fillText('☕ MENÚ DEL DÍA', 670, 125);
+      ctx.font = '13px Segoe UI';
+      ctx.fillStyle = '#e5e7eb';
+      ctx.fillText('• Café con leche ...... 5 🪙', 665, 152);
+      ctx.fillText('• Chocolate caliente .. 6 🪙', 665, 174);
+      ctx.fillText('• Galleta de nieve .... 3 🪙', 665, 196);
+
+      // Wooden floor
+      ctx.fillStyle = '#b07d4f';
+      ctx.fillRect(0, 290, W, H - 290);
+      ctx.strokeStyle = 'rgba(75,46,30,0.22)';
+      ctx.lineWidth = 1.5;
+      for (let y = 320; y < H; y += 34) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+
+      // Cozy rug
+      ctx.fillStyle = '#991b1b';
+      ctx.beginPath(); ctx.ellipse(480, 425, 190, 58, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3; ctx.stroke();
+
+      // Counter bar
+      drawRoundedRect(310, 255, 340, 62, 10, '#6b3f23', '#3b2414');
+      drawRoundedRect(302, 248, 356, 16, 6, '#e5c198', '#3b2414');
+      // Espresso machine
+      drawRoundedRect(365, 204, 64, 46, 6, '#cbd5e1', '#334155');
+      drawRoundedRect(380, 222, 20, 16, 3, '#1e293b');
+      // Steam animation
+      if (Math.random() < 0.08) {
+        steamParticles.push({ x: 390, y: 200, vy: -0.7, a: 0.7, r: 4 });
+      }
+
+      // Tables
+      [[200, 455], [760, 455]].forEach(([tx, ty]) => {
+        ctx.fillStyle = 'rgba(0,0,0,0.18)';
+        ctx.beginPath(); ctx.ellipse(tx, ty + 18, 52, 14, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#4b2e1e'; ctx.fillRect(tx - 6, ty - 18, 12, 34);
+        ctx.fillStyle = '#d4a373';
+        ctx.beginPath(); ctx.ellipse(tx, ty - 20, 54, 18, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#5c3a21'; ctx.lineWidth = 2; ctx.stroke();
+        // Coffee cup on table
+        ctx.fillStyle = '#fff'; ctx.fillRect(tx - 8, ty - 34, 16, 14);
+        ctx.strokeStyle = '#6b3f23'; ctx.beginPath(); ctx.arc(tx + 9, ty - 27, 4, -Math.PI/2, Math.PI/2); ctx.stroke();
+      });
+
+      // Exit mat
+      drawRoundedRect(EXIT_DOOR_CAFE.x, EXIT_DOOR_CAFE.y + 18, EXIT_DOOR_CAFE.w, 42, 8, '#3b2414', '#fbbf24');
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = 'bold 12px Segoe UI';
+      ctx.textAlign = 'center';
+      ctx.fillText('← SALIR A PLAZA', EXIT_DOOR_CAFE.x + 60, EXIT_DOOR_CAFE.y + 43);
+    }
+
+    function drawHat(hat, yOff) {
+      if (hat === 'beanie') {
+        ctx.fillStyle = '#e11d48';
+        ctx.beginPath(); ctx.arc(0, -45 + yOff, 17, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(0, -64 + yOff, 5, 0, Math.PI * 2); ctx.fill();
+      } else if (hat === 'tophat') {
+        ctx.fillStyle = '#111827';
+        ctx.fillRect(-20, -48 + yOff, 40, 6);
+        ctx.fillRect(-13, -72 + yOff, 26, 26);
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(-13, -54 + yOff, 26, 4);
+      } else if (hat === 'crown') {
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.moveTo(-15, -45 + yOff); ctx.lineTo(-17, -64 + yOff); ctx.lineTo(-6, -54 + yOff);
+        ctx.lineTo(0, -67 + yOff); ctx.lineTo(6, -54 + yOff); ctx.lineTo(17, -64 + yOff); ctx.lineTo(15, -45 + yOff);
+        ctx.closePath(); ctx.fill();
+      } else if (hat === 'cap') {
+        ctx.fillStyle = '#2563eb';
+        ctx.beginPath(); ctx.arc(0, -44 + yOff, 16, Math.PI, 0); ctx.fill();
+        ctx.fillRect(0, -46 + yOff, 24, 5);
+      } else if (hat === 'chef') {
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(-7, -60 + yOff, 10, 0, Math.PI * 2); ctx.arc(7, -60 + yOff, 10, 0, Math.PI * 2); ctx.arc(0, -66 + yOff, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(-14, -55 + yOff, 28, 12);
+      }
+    }
+
+    function drawPenguin(p) {
+      const bob = p.dancing ? Math.abs(Math.sin(time * 9)) * -9 : Math.abs(Math.sin(p.phase || p.walkPhase)) * -3;
+      const tilt = p.dancing ? Math.sin(time * 9) * 0.14 : 0;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+
+      // Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.beginPath(); ctx.ellipse(0, 6, 22, 8, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.rotate(tilt);
+      // Feet
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath(); ctx.ellipse(-10, 3, 9, 5, 0, 0, Math.PI * 2); ctx.ellipse(10, 3, 9, 5, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Body
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.ellipse(0, -18 + bob, 22, 24, 0, 0, Math.PI * 2); ctx.fill();
+      // Belly
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath(); ctx.ellipse(0, -14 + bob, 14, 17, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Head
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(0, -39 + bob, 17, 0, Math.PI * 2); ctx.fill();
+
+      // Eyes
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.ellipse(-5 + p.facing * 2, -41 + bob, 4.5, 5.5, 0, 0, Math.PI * 2); ctx.ellipse(5 + p.facing * 2, -41 + bob, 4.5, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.arc(-4 + p.facing * 3, -41 + bob, 2.2, 0, Math.PI * 2); ctx.arc(6 + p.facing * 3, -41 + bob, 2.2, 0, Math.PI * 2); ctx.fill();
+
+      // Beak
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath(); ctx.moveTo(-5 + p.facing * 3, -35 + bob); ctx.lineTo(5 + p.facing * 3, -35 + bob); ctx.lineTo(p.facing * 4, -29 + bob); ctx.closePath(); ctx.fill();
+
+      // Flippers
+      ctx.fillStyle = p.color;
+      const waveAng = p.waving > 0 ? -1.1 + Math.sin(time * 18) * 0.45 : 0.35;
+      ctx.save(); ctx.translate(-20, -24 + bob); ctx.rotate(waveAng);
+      ctx.beginPath(); ctx.ellipse(0, 8, 6, 13, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.translate(20, -24 + bob); ctx.rotate(-0.35);
+      ctx.beginPath(); ctx.ellipse(0, 8, 6, 13, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+
+      // Coffee cup in hand
+      if (p.hasCoffee) {
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(16, -26 + bob, 11, 12);
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(17, -25 + bob, 9, 3);
+      }
+
+      drawHat(p.hat, bob);
+      ctx.restore();
+
+      // Name tag
+      ctx.font = 'bold 12px Segoe UI';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(15,23,42,0.68)';
+      ctx.fillText(p.name, p.x + 1, p.y + 23);
+      ctx.fillStyle = '#fff';
+      ctx.fillText(p.name, p.x, p.y + 22);
+
+      // Chat bubble
+      if (p.chat && (p.chatTimer > 0 || p.timer > 0)) {
+        ctx.font = 'bold 12px Segoe UI';
+        const tw = ctx.measureText(p.chat).width + 22;
+        drawRoundedRect(p.x - tw/2, p.y - 102 + bob, tw, 28, 12, 'rgba(255,255,255,0.96)', '#cbd5e1');
+        ctx.fillStyle = '#0f172a';
+        ctx.fillText(p.chat, p.x, p.y - 84 + bob);
+      }
+    }
+
+    function update() {
+      time += 0.016;
+
+      // Room fade transition
+      if (transitioning) {
+        transitionAlpha += 0.07;
+        if (transitionAlpha >= 1) {
+          applyRoomChange();
+          transitioning = false;
+        }
+      } else if (transitionAlpha > 0) {
+        transitionAlpha = Math.max(0, transitionAlpha - 0.07);
+      }
+
+      // Move player
+      const dx = player.tx - player.x, dy = player.ty - player.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 3) {
+        const sp = 3.2;
+        player.x += (dx / dist) * sp;
+        player.y += (dy / dist) * sp;
+        player.facing = dx >= 0 ? 1 : -1;
+        player.walkPhase += 0.25;
+      } else {
+        player.walkPhase = 0;
+      }
+      if (player.waving > 0) player.waving--;
+      if (player.chatTimer > 0) player.chatTimer--;
+
+      // Snowballs
+      for (let i = snowballs.length - 1; i >= 0; i--) {
+        const b = snowballs[i];
+        b.t += 0.016;
+        if (b.t >= b.dur) snowballs.splice(i, 1);
+      }
+
+      // Steam
+      for (let i = steamParticles.length - 1; i >= 0; i--) {
+        const s = steamParticles[i];
+        s.y += s.vy; s.r += 0.06; s.a -= 0.012;
+        if (s.a <= 0) steamParticles.splice(i, 1);
+      }
+
+      // Falling snow
+      snowflakes.forEach(f => {
+        f.y += f.s;
+        f.x += Math.sin(time + f.d) * 0.4;
+        if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
+      });
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, W, H);
+      if (room === 'plaza') drawPlaza();
+      else drawCafe();
+
+      // Steam in café
+      if (room === 'cafe') {
+        steamParticles.forEach(s => {
+          ctx.fillStyle = `rgba(255,255,255,${s.a})`;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      // Y-sort penguins
+      const list = [...(room === 'plaza' ? plazaNPCs : cafeNPCs), player];
+      list.sort((a, b) => a.y - b.y);
+      list.forEach(drawPenguin);
+
+      // Snowballs in air
+      snowballs.forEach(b => {
+        const p = b.t / b.dur;
+        const x = b.sx + (b.tx - b.sx) * p;
+        const y = b.sy + (b.ty - b.sy) * p - Math.sin(p * Math.PI) * 85;
+        ctx.fillStyle = '#fff';
+        ctx.strokeStyle = '#93c5fd';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+
+      // Falling snow in plaza
+      if (room === 'plaza') {
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        snowflakes.forEach(f => {
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      // Transition fade
+      if (transitionAlpha > 0) {
+        ctx.fillStyle = `rgba(10, 20, 35, ${transitionAlpha})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      update();
+      requestAnimationFrame(render);
+    }
+
+    render();
+  </script>
+</body>
+</html>
